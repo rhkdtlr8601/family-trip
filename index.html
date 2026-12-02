@@ -1,0 +1,972 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>AI여행닷컴</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+<style>
+:root{--bg:#F5F5F5;--bg-card:#FFF;--bg-input:#F0F0F0;--fg:#1A1A1A;--fg-secondary:#666;--fg-muted:#999;--primary:#D32F2F;--primary-dark:#B71C1C;--primary-light:#FFEBEE;--accent:#1565C0;--accent-light:#E3F2FD;--green:#2E7D32;--green-light:#E8F5E9;--yellow:#F9A825;--yellow-light:#FFF8E1;--orange:#EF6C00;--orange-light:#FFF3E0;--border:#E0E0E0;--shadow:0 2px 8px rgba(0,0,0,0.08);--shadow-lg:0 8px 24px rgba(0,0,0,0.12);--radius:12px;--radius-sm:8px;--nav-h:60px;--star:#FFB300;--star-empty:#DDD}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg-card:#1E1E1E;--bg-input:#2C2C2C;--fg:#F5F5F5;--fg-secondary:#BDBDBD;--fg-muted:#757575;--primary:#EF5350;--primary-dark:#E53935;--primary-light:#3E1A1A;--accent:#42A5F5;--accent-light:#1A2E3E;--green:#66BB6A;--green-light:#1A2E1A;--yellow:#FFCA28;--yellow-light:#2E2A1A;--orange:#FFA726;--orange-light:#2E1A0A;--border:#333;--shadow:0 2px 8px rgba(0,0,0,0.3);--shadow-lg:0 8px 24px rgba(0,0,0,0.4);--star:#FFD54F;--star-empty:#555;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--bg-card:#1E1E1E;--bg-input:#2C2C2C;--fg:#F5F5F5;--fg-secondary:#BDBDBD;--fg-muted:#757575;--primary:#EF5350;--primary-dark:#E53935;--primary-light:#3E1A1A;--accent:#42A5F5;--accent-light:#1A2E3E;--green:#66BB6A;--green-light:#1A2E1A;--yellow:#FFCA28;--yellow-light:#2E2A1A;--orange:#FFA726;--orange-light:#2E1A0A;--border:#333;--shadow:0 2px 8px rgba(0,0,0,0.3);--shadow-lg:0 8px 24px rgba(0,0,0,0.4);--star:#FFD54F;--star-empty:#555;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',sans-serif;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.nav{background:var(--primary);padding:0 24px;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav .logo{font-family:'Space Grotesk','Noto Sans KR',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;letter-spacing:-0.02em}.nav .logo .dot{color:#FFD54F}
+.nav .nav-links{display:flex;gap:20px;align-items:center}.nav .nav-link{color:rgba(255,255,255,0.85);font-size:0.85rem;font-weight:500;cursor:default}
+.hero{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:36px max(24px,env(safe-area-inset-left,0px)) 28px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;text-align:center}
+.hero h1{font-family:'Space Grotesk','Noto Sans KR',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:4px}.hero p{font-size:0.95rem;opacity:0.9;margin-bottom:14px}
+.search-panel{max-width:960px;margin:-24px auto 20px;position:relative;z-index:1;background:var(--bg-card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-lg)}
+.input-row{display:grid;grid-template-columns:1.2fr 0.6fr 0.6fr 0.6fr;gap:10px 12px;align-items:end}
+.input-row2{display:grid;grid-template-columns:1fr 0.8fr 0.8fr 1.5fr;gap:10px 12px;align-items:end;margin-top:10px}
+.input-group{min-width:0}.input-group.narrow{min-width:0}.input-group.wide{min-width:0}
+.input-group label{display:block;font-size:0.7rem;font-weight:600;color:var(--fg-secondary);margin-bottom:4px;letter-spacing:0.03em;text-transform:uppercase}
+.input-group input,.input-group select{width:100%;padding:9px 10px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--fg);font-family:inherit;font-size:0.88rem;font-variant-numeric:tabular-nums;transition:border-color 0.15s}
+.input-group input:focus,.input-group select:focus{outline:none;border-color:var(--primary)}
+.btn-search{padding:9px 24px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.15s}
+.btn-search:hover{background:var(--primary-dark)}
+.info-bar{margin-top:8px;padding:7px 10px;background:var(--bg-input);border-radius:var(--radius-sm);font-size:0.78rem;color:var(--fg-secondary);display:flex;gap:12px;flex-wrap:wrap}
+.info-bar span{font-weight:700;color:var(--fg)}
+.info-bar.accent{background:var(--accent-light)}
+.dest-rating-box{margin-top:6px;padding:6px 10px;background:var(--yellow-light);border-radius:var(--radius-sm);font-size:0.78rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dest-rating-box .drb-stars{color:var(--star);font-size:0.9rem;letter-spacing:-1px}
+.dest-rating-box .drb-info{color:var(--fg-secondary)}.dest-rating-box .drb-info b{color:var(--fg)}
+.overseas-tag{display:inline-block;font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--accent);color:#fff;vertical-align:middle;margin-left:4px}
+.app{max-width:1100px;margin:0 auto}
+h2,h3{font-family:'Space Grotesk','Noto Sans KR',sans-serif}
+.tabs{display:flex;gap:0;margin-bottom:20px;background:var(--bg-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tab{flex:1;padding:12px 10px;background:none;border:none;border-bottom:3px solid transparent;color:var(--fg-muted);font-family:inherit;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;text-align:center}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-light)}
+.tab:hover:not(.active){color:var(--fg-secondary);background:var(--bg-input)}
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.dest-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);cursor:pointer;transition:all 0.2s;overflow:hidden;border:2px solid transparent}
+.dest-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}.dest-card.selected{border-color:var(--primary)}
+.card-banner{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative}
+.card-banner .dist-tag{position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:99px}
+.card-body{padding:12px 16px 16px}
+.card-body h3{font-size:1rem;font-weight:700;margin-bottom:1px}.card-body .region{font-size:0.75rem;color:var(--fg-muted);margin-bottom:8px}
+.cost-row{display:flex;justify-content:space-between;font-size:0.78rem;padding:3px 0;border-bottom:1px solid var(--border)}.cost-row:last-child{border-bottom:none}
+.cost-label{color:var(--fg-secondary);display:flex;align-items:center;gap:4px}.cost-sub{font-size:0.64rem;color:var(--fg-muted)}
+.cost-value{font-weight:700;font-variant-numeric:tabular-nums}
+.card-total{margin-top:10px;padding-top:10px;border-top:2px solid var(--border);display:flex;justify-content:space-between;align-items:baseline}
+.total-label{font-weight:700;font-size:0.85rem}.total-value{font-size:1.25rem;font-weight:900;color:#FF0000;font-variant-numeric:tabular-nums}
+.cost-estimate-banner{margin-top:10px;padding:16px 20px;background:linear-gradient(135deg,#FFF5F5,#FFE0E0);border:2px solid #FF0000;border-radius:var(--radius);text-align:center;animation:fadeInCost 0.5s ease}
+.cost-estimate-banner .cost-est-label{font-size:0.85rem;color:var(--fg-secondary);margin-bottom:4px}
+.cost-estimate-banner .cost-est-amount{font-size:2rem;font-weight:900;color:#FF0000;letter-spacing:-0.02em}
+.cost-estimate-banner .cost-est-sub{font-size:0.78rem;color:var(--fg-muted);margin-top:2px}
+@keyframes fadeInCost{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cost-estimate-banner{background:linear-gradient(135deg,#2A1010,#3A1515);border-color:#FF4444}}
+:root[data-theme="dark"] .cost-estimate-banner{background:linear-gradient(135deg,#2A1010,#3A1515);border-color:#FF4444}
+.chart-section{background:var(--bg-card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.chart-section h2{font-size:1.05rem;font-weight:700;margin-bottom:14px}
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:10px}.bar-label{width:80px;font-size:0.78rem;font-weight:600;text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:28px;background:var(--bg-input);border-radius:6px;overflow:hidden;position:relative;min-width:0;display:flex}
+.bar-amount{width:90px;font-size:0.78rem;font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:0.75rem;color:var(--fg-secondary)}.legend-item{display:flex;align-items:center;gap:4px}.legend-dot{width:10px;height:10px;border-radius:3px}
+
+.itin-panel{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.itin-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.itin-header h2{font-size:1.05rem;font-weight:700}
+.itin-header select{padding:7px 12px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--fg);font-family:inherit;font-size:0.85rem}
+.itin-summary{padding:12px 20px;background:var(--primary);color:#fff;display:flex;gap:18px;flex-wrap:wrap;font-size:0.78rem}
+.s-item{display:flex;flex-direction:column}.s-label{opacity:0.75;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.04em;font-weight:600}.s-value{font-weight:700;font-variant-numeric:tabular-nums}
+.itin-rating-bar{padding:10px 20px;background:var(--yellow-light);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.itin-rating-bar .ir-label{font-size:0.8rem;font-weight:700;color:var(--fg)}
+.itin-rating-bar .ir-stars{display:flex;gap:2px}.itin-rating-bar .ir-star{font-size:1.3rem;cursor:pointer;color:var(--star-empty);transition:color 0.1s;user-select:none}.itin-rating-bar .ir-star.filled{color:var(--star)}
+.itin-rating-bar .ir-avg{font-size:0.8rem;color:var(--fg-secondary)}.itin-rating-bar .ir-avg b{color:var(--star);font-size:0.95rem}
+.tl-day{padding:20px;border-bottom:1px solid var(--border)}.tl-day:last-child{border-bottom:none}
+.tl-day-title{font-size:0.85rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px}
+.tl-wrap{display:flex;gap:24px}
+.tl-timeline{flex:1;min-width:0}
+.tl-photos{width:280px;flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tl-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,0.08)}.tl-row:last-child{border-bottom:none}
+.tl-time{width:46px;flex-shrink:0;font-size:0.82rem;font-weight:600;color:var(--fg-muted);padding-top:1px;text-align:right}
+.tl-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot-drive{background:#546E7A}.dot-flight{background:#0288D1}.dot-meal{background:#FFA726}.dot-act{background:#2196F3}.dot-stay{background:#4CAF50}
+.tl-body{flex:1;min-width:0}
+.tl-name{font-size:0.88rem;font-weight:700;color:var(--fg)}
+.tl-sub{font-size:0.72rem;color:var(--fg-secondary);margin-top:1px}
+.tl-price{font-size:0.82rem;font-weight:700;margin-top:3px}
+.price-blue{color:#1565C0}.price-orange{color:#E65100}.price-green{color:#2E7D32}.price-free{color:#4CAF50}
+.tl-photo{border-radius:10px;overflow:hidden;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:end;color:#fff;padding:12px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.15);background-size:cover;background-position:center}
+.tl-photo-lbl{font-size:0.75rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.6);background:rgba(0,0,0,0.4);padding:3px 10px;border-radius:12px;backdrop-filter:blur(2px)}
+.tl-photo-em{font-size:1.6rem;margin-bottom:2px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));display:none}
+.tl-photo.has-img .tl-photo-em{display:none}
+@media(max-width:700px){.tl-wrap{flex-direction:column}.tl-photos{width:100%;grid-template-columns:1fr 1fr 1fr}}
+.bg-drive{background:linear-gradient(135deg,#546E7A,#263238)}.bg-flight{background:linear-gradient(135deg,#0288D1,#01579B)}
+.bg-meal-m{background:linear-gradient(135deg,#FFA726,#E65100)}.bg-meal-e{background:linear-gradient(135deg,#EC407A,#880E4F)}.bg-meal-b{background:linear-gradient(135deg,#FFD54F,#F57F17)}.bg-stay{background:linear-gradient(135deg,#7E57C2,#311B92)}
+.bg-act-0{background:linear-gradient(135deg,#29B6F6,#01579B)}.bg-act-1{background:linear-gradient(135deg,#66BB6A,#1B5E20)}.bg-act-2{background:linear-gradient(135deg,#FF7043,#BF360C)}.bg-act-3{background:linear-gradient(135deg,#AB47BC,#4A148C)}
+
+.rating-panel{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.rating-panel h2{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.rating-desc{font-size:0.8rem;color:var(--fg-secondary);margin-bottom:14px}
+.family-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.family-chip{padding:5px 12px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--fg-secondary);font-family:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:4px}
+.family-chip.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.family-chip .remove{font-size:0.7rem;opacity:0.5;cursor:pointer}.family-chip .remove:hover{opacity:1}
+.add-family{padding:5px 12px;border:1.5px dashed var(--border);border-radius:99px;background:none;color:var(--fg-muted);font-family:inherit;font-size:0.78rem;cursor:pointer}
+.add-family:hover{border-color:var(--primary);color:var(--primary)}
+.rating-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rating-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;display:flex;gap:12px;align-items:center}
+.rating-emoji{font-size:2rem;flex-shrink:0}
+.rating-info{flex:1;min-width:0}.rating-info h3{font-size:0.92rem;font-weight:700}.rating-info .r-region{font-size:0.72rem;color:var(--fg-muted)}
+.stars{display:flex;gap:2px;margin-top:4px}.star{font-size:1.2rem;cursor:pointer;color:var(--star-empty);transition:color 0.1s;user-select:none}.star.filled{color:var(--star)}
+.rating-avg{text-align:center;min-width:48px}.rating-avg .avg-num{font-size:1.3rem;font-weight:800;color:var(--star)}.rating-avg .avg-label{font-size:0.6rem;color:var(--fg-muted)}
+.priority-panel{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.priority-panel h2{font-size:1.05rem;font-weight:700;margin-bottom:14px}
+.priority-list{display:flex;flex-direction:column;gap:8px}
+.priority-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--bg-input);border-radius:var(--radius-sm);transition:all 0.15s}
+.priority-item:first-child{background:var(--yellow-light);border:1.5px solid var(--yellow)}
+.priority-rank{font-size:1.3rem;font-weight:800;color:var(--primary);width:30px;text-align:center;flex-shrink:0}
+.priority-item:first-child .priority-rank{color:var(--yellow)}
+.priority-emoji{font-size:1.5rem;flex-shrink:0}
+.priority-info{flex:1;min-width:0}.priority-info h3{font-size:0.92rem;font-weight:700}.priority-info .p-stars{font-size:0.78rem;color:var(--star)}
+.priority-info .p-detail{font-size:0.72rem;color:var(--fg-muted);margin-top:2px}
+.pack-panel{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.pack-panel h2{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.pack-desc{font-size:0.8rem;color:var(--fg-secondary);margin-bottom:14px}
+.pack-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pack-filter{padding:5px 12px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--fg-secondary);font-family:inherit;font-size:0.75rem;font-weight:600;cursor:pointer;transition:all 0.15s}
+.pack-filter.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.pack-item{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);transition:all 0.15s;cursor:pointer}
+.pack-item:hover{border-color:var(--accent);background:var(--accent-light)}
+.pack-item.checked{border-color:var(--green);background:var(--green-light)}
+.pack-check{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all 0.15s;font-size:0.7rem}
+.pack-item.checked .pack-check{background:var(--green);border-color:var(--green);color:#fff}
+.pack-info{flex:1;min-width:0}.pack-name{font-weight:600;font-size:0.85rem}
+.pack-meta{font-size:0.7rem;color:var(--fg-muted);margin-top:1px;display:flex;gap:6px;flex-wrap:wrap}
+.pack-meta .req{font-weight:700}.req-필수{color:var(--primary)}.req-권장{color:var(--orange)}.req-선택{color:var(--fg-muted)}.req-추가{color:var(--accent)}
+.pack-assign{font-size:0.65rem;padding:2px 8px;border-radius:99px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all 0.15s;margin-left:auto;flex-shrink:0}
+.pack-assign.pa-each{background:var(--accent-light);color:var(--accent)}.pack-assign.pa-fam{background:var(--orange-light);color:var(--orange)}
+.pack-assign:hover{opacity:0.8}
+.pack-del{width:22px;height:22px;border:none;border-radius:50%;background:none;color:var(--fg-muted);font-size:0.9rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;font-family:inherit}
+.pack-del:hover{background:var(--primary-light);color:#FF0000}
+.auto-assign-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.btn-auto-assign{padding:5px 14px;background:var(--orange);color:#fff;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer}
+.btn-auto-assign:hover{opacity:0.9}
+.assign-filter{padding:4px 10px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--fg-secondary);font-family:inherit;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.15s}
+.assign-filter.active{border-color:var(--orange);background:var(--orange-light);color:var(--orange)}
+.pack-progress{margin-top:12px;margin-bottom:12px;padding:10px 14px;background:var(--bg-input);border-radius:var(--radius-sm);display:flex;align-items:center;gap:12px}
+.pack-progress-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pack-progress-fill{height:100%;background:var(--green);border-radius:3px;transition:width 0.3s}
+.pack-progress-text{font-size:0.78rem;font-weight:700;color:var(--fg-secondary);white-space:nowrap}
+.add-pack-row{display:flex;gap:6px;margin-top:12px}
+.add-pack-row input{flex:1;padding:8px 10px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--fg);font-family:inherit;font-size:0.85rem}
+.add-pack-row input:focus{outline:none;border-color:var(--primary)}
+.btn-add{padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:0.85rem;font-weight:700;cursor:pointer}
+
+.review-panel{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.review-panel h2{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.review-desc{font-size:0.8rem;color:var(--fg-secondary);margin-bottom:14px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.review-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:all 0.15s}
+.review-card:hover{box-shadow:var(--shadow)}
+.review-card-header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.review-card-header .rc-emoji{font-size:1.5rem}.review-card-header h3{font-size:0.92rem;font-weight:700;flex:1}
+.review-card-header .rc-avg{font-size:0.8rem;color:var(--star);font-weight:700}
+.visited-toggle{padding:8px 16px;border:2px dashed var(--border);border-radius:var(--radius-sm);background:none;color:var(--fg-muted);font-family:inherit;font-size:0.82rem;cursor:pointer;width:100%;margin:10px 0;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.visited-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.visited-toggle.visited{border-style:solid;border-color:var(--green);background:var(--green-light);color:var(--green)}
+.review-examples{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px}
+.review-ex{padding:5px 10px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--fg-secondary);font-family:inherit;font-size:0.75rem;cursor:pointer;transition:all 0.15s}
+.review-ex:hover{border-color:var(--accent);color:var(--accent)}
+.review-ex.selected{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.review-stars{display:flex;gap:2px;padding:8px 14px 4px}.review-stars .rstar{font-size:1.3rem;cursor:pointer;color:var(--star-empty);transition:color 0.1s;user-select:none}.review-stars .rstar.filled{color:var(--star)}
+.review-text{padding:4px 14px 10px}.review-text textarea{width:100%;min-height:50px;padding:8px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-input);color:var(--fg);font-family:inherit;font-size:0.82rem;resize:vertical}.review-text textarea:focus{outline:none;border-color:var(--primary)}
+.review-text .btn-save{margin-top:6px;padding:5px 14px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer}
+.review-entries{padding:8px 14px 12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.review-entry{padding:8px 10px;background:var(--bg-input);border-radius:var(--radius-sm);font-size:0.78rem}
+.review-entry .re-header{display:flex;justify-content:space-between;margin-bottom:2px}.re-header .re-family{font-weight:700;color:var(--fg)}.re-header .re-date{color:var(--fg-muted);font-size:0.7rem}
+.review-entry .re-stars{color:var(--star);font-size:0.78rem}.review-entry .re-text{color:var(--fg-secondary);margin-top:2px}
+
+.footer{margin-top:40px;padding:28px 0 20px;border-top:1px solid var(--border);text-align:center;color:var(--fg-muted);font-size:0.75rem}
+.footer .brand{font-family:'Space Grotesk','Noto Sans KR',sans-serif;font-weight:800;color:var(--primary);font-size:1rem;margin-bottom:4px}
+.banner-1{background:linear-gradient(135deg,#0288D1,#01579B)}.banner-2{background:linear-gradient(135deg,#FF7043,#BF360C)}.banner-3{background:linear-gradient(135deg,#8D6E63,#4E342E)}.banner-4{background:linear-gradient(135deg,#26C6DA,#00695C)}.banner-5{background:linear-gradient(135deg,#5C6BC0,#1A237E)}.banner-6{background:linear-gradient(135deg,#66BB6A,#2E7D32)}.banner-7{background:linear-gradient(135deg,#78909C,#37474F)}.banner-8{background:linear-gradient(135deg,#29B6F6,#0277BD)}.banner-9{background:linear-gradient(135deg,#9CCC65,#33691E)}.banner-10{background:linear-gradient(135deg,#AB47BC,#6A1B9A)}
+.banner-11{background:linear-gradient(135deg,#E91E63,#880E4F)}.banner-12{background:linear-gradient(135deg,#FF5722,#E64A19)}.banner-13{background:linear-gradient(135deg,#F44336,#C62828)}.banner-14{background:linear-gradient(135deg,#FFB300,#E65100)}.banner-15{background:linear-gradient(135deg,#00BCD4,#006064)}.banner-16{background:linear-gradient(135deg,#4CAF50,#1B5E20)}.banner-17{background:linear-gradient(135deg,#9C27B0,#4A148C)}.banner-18{background:linear-gradient(135deg,#FF9800,#E65100)}.banner-19{background:linear-gradient(135deg,#03A9F4,#01579B)}.banner-20{background:linear-gradient(135deg,#8BC34A,#33691E)}
+.season-badge{display:inline-block;font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.season-badge.peak{background:#FF0000;color:#fff}.season-badge.semi{background:var(--orange);color:#fff}.season-badge.off{background:var(--green);color:#fff}
+.season-info{margin-top:6px;padding:8px 12px;border-radius:var(--radius-sm);font-size:0.78rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.season-info.peak-bg{background:#FFF0F0;border:1px solid #FF0000}.season-info.semi-bg{background:var(--orange-light);border:1px solid var(--orange)}.season-info.off-bg{background:var(--green-light);border:1px solid var(--green)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .season-info.peak-bg{background:#2A1010;border-color:#FF4444}:root:not([data-theme="light"]) .season-info.semi-bg{background:#2E1A0A;border-color:var(--orange)}:root:not([data-theme="light"]) .season-info.off-bg{background:#1A2E1A;border-color:var(--green)}}
+:root[data-theme="dark"] .season-info.peak-bg{background:#2A1010;border-color:#FF4444}:root[data-theme="dark"] .season-info.semi-bg{background:#2E1A0A;border-color:var(--orange)}:root[data-theme="dark"] .season-info.off-bg{background:#1A2E1A;border-color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:600px){.hero h1{font-size:1.3rem}.input-row,.input-row2{grid-template-columns:1fr 1fr;gap:8px}.input-group,.input-group.narrow,.input-group.wide{min-width:0}.dest-grid{grid-template-columns:1fr}.bar-label{width:60px;font-size:0.72rem}.bar-amount{width:70px;font-size:0.72rem}.tabs{flex-wrap:wrap}.tab{flex:none;padding:9px 10px;font-size:0.74rem}.nav .nav-links{display:none}.itin-summary{gap:8px}.pack-grid{grid-template-columns:1fr}.rating-grid{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}.spot-card{flex-direction:column}.spot-img{width:100%;min-height:50px}.spot-rating{flex-direction:row;border-left:none;border-top:1px solid var(--border);padding:4px 10px;min-width:auto;gap:6px}.day-content{flex-direction:column}.day-photo{width:100%;min-height:80px;flex-direction:row;padding:12px 16px;gap:12px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="logo">AI여행<span class="dot">.</span>com</div><div class="nav-links"><span class="nav-link">여행지 비교</span><span class="nav-link">별점 평가</span><span class="nav-link">준비물</span></div></nav>
+<div class="hero"><h1>스마트한 여행 계획</h1><p>국내·해외 렌트카/항공 비용부터 숙소, 식비, 즐길거리까지 한번에 비교하세요</p></div>
+
+<div class="search-panel">
+  <div class="input-row">
+    <div class="input-group"><label>출발지</label><select id="origin"><option value="seoul">서울</option><option value="suwon">수원</option><option value="incheon">인천</option><option value="pyeongtaek">평택</option><option value="cheonan">천안</option><option value="daejeon">대전</option><option value="daegu">대구</option><option value="gwangju">광주</option><option value="cheongju">청주</option><option value="sejong" selected>세종</option><option value="wonju">원주</option><option value="ulsan">울산</option><option value="changwon">창원</option></select></div>
+    <div class="input-group narrow"><label>성인 <span style="font-weight:400;color:var(--fg-muted)">(19+)</span></label><input type="number" id="adults" value="2" min="0" max="20"></div>
+    <div class="input-group narrow"><label>청소년 <span style="font-weight:400;color:var(--fg-muted)">(13-18)</span></label><input type="number" id="youth" value="1" min="0" max="20"></div>
+    <div class="input-group narrow"><label>아동 <span style="font-weight:400;color:var(--fg-muted)">(~12)</span></label><input type="number" id="children" value="1" min="0" max="20"></div>
+  </div>
+  <div class="input-row2">
+    <div class="input-group"><label>출발일</label><input type="date" id="startDate"></div>
+    <div class="input-group"><label>일수</label><select id="days"><option value="1">당일치기</option><option value="2" selected>1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option><option value="6">5박 6일</option><option value="7">6박 7일</option><option value="8">7박 8일</option><option value="9">8박 9일</option><option value="10">9박 10일</option><option value="11">10박 11일</option><option value="12">11박 12일</option><option value="13">12박 13일</option><option value="14">13박 14일</option><option value="15">14박 15일</option><option value="16">15박 16일</option></select></div>
+    <div class="input-group"><label>차량</label><select id="carMode"><option value="rent" selected>렌트카</option><option value="own">자차</option></select></div>
+    <div class="input-group wide"><label>도착지</label><select id="destSelect"></select></div>
+  </div>
+  <div class="dest-rating-box" id="destRatingBox" hidden></div>
+  <div class="info-bar accent" id="peopleSummary"></div>
+  <div class="info-bar" id="carInfo"></div>
+  <div class="season-info" id="seasonInfo" hidden></div>
+  <div class="cost-estimate-banner" id="costBanner" hidden>
+    <div class="cost-est-label">예상 총 여행비용</div>
+    <div class="cost-est-amount" id="costBannerAmount"></div>
+    <div class="cost-est-sub" id="costBannerSub"></div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="tabs">
+    <button class="tab active" data-tab="compare">비용 비교</button>
+    <button class="tab" data-tab="chart">차트</button>
+    <button class="tab" data-tab="itinerary">일정</button>
+    <button class="tab" data-tab="rating">별점 평가</button>
+    <button class="tab" data-tab="packing">준비물</button>
+    <button class="tab" data-tab="review">감상평</button>
+  </div>
+  <div id="compare-view"><div class="dest-grid" id="destGrid"></div></div>
+  <div id="chart-view" hidden><div class="chart-section"><h2>여행지별 총비용 비교</h2><div class="legend" id="chartLegend"></div><div class="bar-chart" id="barChart"></div></div></div>
+  <div id="itinerary-view" hidden><div class="itin-panel"><div class="itin-header"><h2>추천 일정</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="itinSelect"></select><div class="family-bar" id="itinFamilyBar" style="margin-bottom:0"></div></div></div><div class="itin-summary" id="itinSummary"></div><div class="itin-rating-bar" id="itinRatingBar"></div><div id="itinBody"></div></div></div>
+  <div id="rating-view" hidden>
+    <div class="rating-panel">
+      <h2>가족별 여행지 별점 평가</h2>
+      <div class="rating-desc">각 가족이 가고 싶은 여행지에 별점을 매겨주세요. 평균 별점으로 우선순위가 결정됩니다.</div>
+      <div class="family-bar" id="familyBar"></div>
+      <div class="rating-grid" id="ratingGrid"></div>
+    </div>
+    <div class="priority-panel">
+      <h2>🏆 여행지 우선순위</h2>
+      <div class="priority-list" id="priorityList"></div>
+    </div>
+  </div>
+  <div id="packing-view" hidden>
+    <div class="pack-panel">
+      <h2>가족별 여행 준비물</h2>
+      <div class="pack-desc">가족을 선택하고, 체크리스트를 관리하세요. 직접 항목을 추가할 수도 있습니다.</div>
+      <div class="family-bar" id="packFamilyBar"></div>
+      <div class="auto-assign-row"><button class="btn-auto-assign" id="autoAssignBtn">🔄 가족 자동 분배</button><div id="assignFilters" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+      <div class="pack-filters" id="packFilters"></div>
+      <div class="pack-progress" id="packProgress"><div class="pack-progress-bar"><div class="pack-progress-fill" id="packFill"></div></div><div class="pack-progress-text" id="packText"></div></div>
+      <div class="pack-grid" id="packGrid"></div>
+      <div class="add-pack-row"><input type="text" id="newPackInput" placeholder="새 준비물 추가..."><button class="btn-add" id="addPackBtn">추가</button></div>
+    </div>
+  </div>
+  <div id="review-view" hidden>
+    <div class="review-panel">
+      <h2>여행 감상평 & 후기</h2>
+      <div class="review-desc">여행을 다녀온 후 "다녀왔어요"를 눌러 감상평과 별점을 남겨주세요.</div>
+      <div class="family-bar" id="reviewFamilyBar"></div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </div>
+  <div class="footer"><div class="brand">AI여행.com</div><p>국내·해외 여행 비용 비교 서비스</p><p style="margin-top:4px">© 2026 AI여행닷컴. 모든 비용은 예상 금액이며 실제와 다를 수 있습니다.</p></div>
+</div>
+
+<script>
+const CAR_TIERS=[{max:4,name:"소형 (레이/모닝)",daily:5,fuelEff:14},{max:5,name:"중형 (아반떼/K3)",daily:7,fuelEff:12},{max:7,name:"SUV (싼타페/쏘렌토)",daily:10,fuelEff:10},{max:9,name:"대형SUV (팰리세이드)",daily:14,fuelEff:8},{max:11,name:"11인승 밴",daily:18,fuelEff:7},{max:15,name:"15인승 밴",daily:22,fuelEff:7}];
+const OWN_CAR={name:"자차 (대형세단)",daily:0,fuelEff:10.5,max:5};
+let carMode='rent',cCS=null;
+const FP=1650;
+function canOwnCar(dest){return!dest.overseas&&dest.id!==1}
+function getCS(p,forceRent){
+  if(carMode==='rent'||forceRent){const nc=Math.ceil(p/15),per=Math.ceil(p/nc),car=CAR_TIERS.find(t=>per<=t.max)||CAR_TIERS[5];return{ownN:0,rentN:nc,rc:car,totN:nc,label:car.name+(nc>1?' \xD7'+nc:''),forced:!!forceRent&&carMode==='own'}}
+  if(p<=5)return{ownN:1,rentN:0,rc:null,totN:1,label:OWN_CAR.name,forced:false};
+  const ex=p-5,rn=Math.ceil(ex/7),per=Math.ceil(ex/rn),rc=CAR_TIERS.find(t=>per<=t.max)||CAR_TIERS[5];
+  return{ownN:1,rentN:rn,rc,totN:1+rn,label:OWN_CAR.name+' + '+rc.name+(rn>1?' \xD7'+rn:''),forced:false}
+}
+function gCT(p,fr){const cs=getCS(p,fr);return cs.rc||OWN_CAR}
+function CN(p,fr){return getCS(p,fr).totN}
+const ORIGINS=[
+  {id:"seoul",name:"서울",airDist:60,airToll:0.8,dist:{1:470,2:325,3:280,4:230,5:330,6:200,7:210,8:340,9:270,10:260},toll:{1:0,2:2.4,3:2.0,4:1.2,5:2.2,6:1.2,7:0.8,8:2.2,9:1.6,10:1.5}},
+  {id:"suwon",name:"수원",airDist:70,airToll:0.9,dist:{1:475,2:330,3:285,4:240,5:320,6:190,7:230,8:335,9:260,10:255},toll:{1:0,2:2.3,3:1.9,4:1.3,5:2.1,6:1.1,7:1.0,8:2.1,9:1.5,10:1.4}},
+  {id:"incheon",name:"인천",airDist:20,airToll:0.3,dist:{1:500,2:360,3:310,4:260,5:350,6:220,7:250,8:360,9:280,10:280},toll:{1:0,2:2.6,3:2.2,4:1.4,5:2.3,6:1.4,7:1.1,8:2.4,9:1.7,10:1.6}},
+  {id:"pyeongtaek",name:"평택",airDist:100,airToll:1.2,dist:{1:480,2:330,3:290,4:250,5:310,6:170,7:280,8:320,9:240,10:220},toll:{1:0,2:2.2,3:1.8,4:1.5,5:2.0,6:1.0,7:1.2,8:2.0,9:1.5,10:1.3}},
+  {id:"cheonan",name:"천안",airDist:130,airToll:1.5,dist:{1:470,2:300,3:260,4:270,5:280,6:150,7:300,8:290,9:210,10:200},toll:{1:0,2:2.0,3:1.6,4:1.6,5:1.8,6:0.8,7:1.4,8:1.8,9:1.3,10:1.2}},
+  {id:"daejeon",name:"대전",airDist:180,airToll:2.0,dist:{1:450,2:240,3:200,4:310,5:220,6:90,7:340,8:240,9:150,10:170},toll:{1:0,2:1.4,3:1.0,4:2.0,5:1.2,6:0.5,7:2.0,8:1.4,9:0.8,10:0.8}},
+  {id:"daegu",name:"대구",airDist:300,airToll:2.8,dist:{1:450,2:120,3:60,4:280,5:230,6:200,7:310,8:160,9:230,10:80},toll:{1:0,2:0.6,3:0.3,4:1.8,5:1.4,6:1.0,7:2.0,8:0.8,9:1.2,10:0.4}},
+  {id:"gwangju",name:"광주",airDist:330,airToll:3.0,dist:{1:400,2:270,3:280,4:370,5:100,6:100,7:400,8:210,9:30,10:280},toll:{1:0,2:1.6,3:1.6,4:2.4,5:0.5,6:0.4,7:2.6,8:1.2,9:0,10:1.6}},
+  {id:"cheongju",name:"청주",airDist:160,airToll:1.5,dist:{1:460,2:220,3:180,4:200,5:250,6:130,7:250,8:260,9:180,10:130},toll:{1:0,2:1.3,3:1.0,4:1.2,5:1.5,6:0.7,7:1.5,8:1.5,9:1.0,10:0.7}},
+  {id:"sejong",name:"세종",airDist:170,airToll:1.8,dist:{1:455,2:250,3:210,4:290,5:230,6:100,7:320,8:250,9:160,10:180},toll:{1:0,2:1.5,3:1.1,4:1.8,5:1.3,6:0.5,7:1.9,8:1.4,9:0.9,10:0.9}},
+  {id:"wonju",name:"원주",airDist:200,airToll:1.8,dist:{1:510,2:280,3:200,4:80,5:320,6:220,7:130,8:300,9:260,10:130},toll:{1:0,2:1.6,3:1.1,4:0.4,5:2.0,6:1.2,7:0.7,8:1.8,9:1.5,10:0.7}},
+  {id:"ulsan",name:"울산",airDist:350,airToll:3.2,dist:{1:450,2:60,3:30,4:300,5:260,6:240,7:350,8:100,9:290,10:120},toll:{1:0,2:0.3,3:0.2,4:1.9,5:1.5,6:1.2,7:2.2,8:0.5,9:1.5,10:0.6}},
+  {id:"changwon",name:"창원",airDist:370,airToll:3.5,dist:{1:420,2:50,3:100,4:320,5:170,6:200,7:370,8:50,9:220,10:180},toll:{1:0,2:0.3,3:0.5,4:2.0,5:1.0,6:1.0,7:2.4,8:0.2,9:1.2,10:1.0}},
+];
+const REVIEW_EX=[
+  {text:"경치가 아름다웠어요",emoji:"🏞️"},{text:"음식이 맛있었어요",emoji:"🍽️"},{text:"가족 여행 추천!",emoji:"👨‍👩‍👧‍👦"},
+  {text:"다시 가고 싶어요",emoji:"❤️"},{text:"숙소가 좋았어요",emoji:"🏨"},{text:"현지인이 친절했어요",emoji:"😊"},
+  {text:"교통이 편리했어요",emoji:"🚗"},{text:"아이들이 좋아했어요",emoji:"👶"}
+];
+const SCENES={
+  1:['에메랄드빛 해안','한라산 풍경','올레길 산책'],2:['해운대 일출','감천문화마을','광안리 야경'],3:['불국사 가을','첨성대 야경','동궁과 월지'],
+  4:['바다뷰 카페','정동진 일출','서핑 명소'],5:['밤바다 케이블카','향일암 일출','오동도 풍경'],6:['한옥마을 골목','비빔밥 맛집','경기전 고요'],
+  7:['설악산 단풍','청초호 일몰','대청봉 등반'],8:['동피랑 벽화','한려수도 절경','통영 항구'],9:['죽녹원 힐링','메타세쿼이아길','대나무 숲'],10:['하회마을 전경','도산서원','안동 한지'],
+  11:['도쿄타워 야경','시부야 스크램블','아사쿠사 센소지'],12:['도톤보리 네온','오사카성 벚꽃','쿠로몬 시장'],13:['하카타 포장마차','텐진 쇼핑','다자이후 신사'],
+  14:['왕궁 황금 사원','짜뚜짝 시장','왓아룬 야경'],15:['미케비치 선셋','바나힐 골든브릿지','호이안 등불'],16:['마리나베이 야경','가든스바이더베이','센토사 비치'],
+  17:['에펠탑 야경','루브르 피라미드','몽마르트 언덕'],18:['와이키키 선셋','다이아몬드헤드','노스쇼어 파도'],19:['투몬비치 에메랄드','사랑의 절벽','차모로 야시장'],20:['우붓 테라스','꾸따 선셋','울루와뚜 절벽']
+};
+const D={
+  dest:[
+    {id:1,name:"제주도",region:"제주특별자치도",emoji:"🌊",lkm:60,mi:1.3,a2:12,a4:18,ad:5,fc:15,fa:3,fy:2.4,fch:1.5},
+    {id:2,name:"부산",region:"부산광역시",emoji:"🌅",lkm:30,mi:1.1,a2:10,a4:16,ad:3.5,fc:0,fa:0,fy:0,fch:0},
+    {id:3,name:"경주",region:"경상북도",emoji:"🏯",lkm:25,mi:0.95,a2:9,a4:14,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:4,name:"강릉",region:"강원도",emoji:"☕",lkm:20,mi:1.05,a2:10,a4:15,ad:3.5,fc:0,fa:0,fy:0,fch:0},
+    {id:5,name:"여수",region:"전라남도",emoji:"🌃",lkm:25,mi:1.15,a2:10,a4:15,ad:3.5,fc:0,fa:0,fy:0,fch:0},
+    {id:6,name:"전주",region:"전라북도",emoji:"🏠",lkm:15,mi:0.9,a2:8,a4:12,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:7,name:"속초",region:"강원도",emoji:"⛰️",lkm:20,mi:1.0,a2:10,a4:15,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:8,name:"통영",region:"경상남도",emoji:"🛶",lkm:20,mi:1.0,a2:9,a4:13,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:9,name:"담양",region:"전라남도",emoji:"🎍",lkm:15,mi:0.85,a2:8,a4:12,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:10,name:"안동",region:"경상북도",emoji:"🎭",lkm:20,mi:0.85,a2:8,a4:12,ad:3,fc:0,fa:0,fy:0,fch:0},
+    {id:11,name:"도쿄",region:"일본",emoji:"🗼",overseas:true,flightPP:20,localPD:3,lkm:0,mi:1.4,a2:15,a4:22,ad:6,fc:0,fa:0,fy:0,fch:0},
+    {id:12,name:"오사카",region:"일본",emoji:"🌸",overseas:true,flightPP:18,localPD:2.5,lkm:0,mi:1.3,a2:12,a4:18,ad:5,fc:0,fa:0,fy:0,fch:0},
+    {id:13,name:"후쿠오카",region:"일본",emoji:"🍜",overseas:true,flightPP:15,localPD:2,lkm:0,mi:1.2,a2:10,a4:15,ad:4,fc:0,fa:0,fy:0,fch:0},
+    {id:14,name:"방콕",region:"태국",emoji:"🛕",overseas:true,flightPP:25,localPD:1,lkm:0,mi:0.6,a2:6,a4:10,ad:2.5,fc:0,fa:0,fy:0,fch:0},
+    {id:15,name:"다낭",region:"베트남",emoji:"🏖️",overseas:true,flightPP:22,localPD:1,lkm:0,mi:0.5,a2:5,a4:8,ad:2,fc:0,fa:0,fy:0,fch:0},
+    {id:16,name:"싱가포르",region:"싱가포르",emoji:"🦁",overseas:true,flightPP:30,localPD:2,lkm:0,mi:1.0,a2:15,a4:22,ad:6,fc:0,fa:0,fy:0,fch:0},
+    {id:17,name:"파리",region:"프랑스",emoji:"🥐",overseas:true,flightPP:80,localPD:3,lkm:0,mi:1.8,a2:20,a4:30,ad:8,fc:0,fa:0,fy:0,fch:0},
+    {id:18,name:"하와이",region:"미국",emoji:"🌺",overseas:true,flightPP:90,localPD:5,lkm:0,mi:1.6,a2:25,a4:35,ad:10,fc:0,fa:0,fy:0,fch:0},
+    {id:19,name:"괌",region:"미국",emoji:"🏝️",overseas:true,flightPP:40,localPD:4,lkm:0,mi:1.2,a2:15,a4:22,ad:6,fc:0,fa:0,fy:0,fch:0},
+    {id:20,name:"발리",region:"인도네시아",emoji:"🌴",overseas:true,flightPP:35,localPD:1,lkm:0,mi:0.5,a2:5,a4:8,ad:2,fc:0,fa:0,fy:0,fch:0},
+  ],
+  acts:[
+    {destId:1,name:"성산일출봉",pa:0.5,py:0.3,pc:0,dur:3,desc:"유네스코 세계자연유산",lkm:40,emoji:"🌄"},
+    {destId:1,name:"우도 자전거 투어",pa:2,py:1.5,pc:1,dur:4,desc:"에메랄드 바다 섬 일주",lkm:50,emoji:"🚲"},
+    {destId:1,name:"한라산 등반",pa:0,py:0,pc:0,dur:6,desc:"1,947m 대한민국 최고봉",lkm:30,emoji:"⛰️"},
+    {destId:1,name:"흑돼지 거리 맛투어",pa:3,py:2,pc:1.5,dur:2,desc:"제주 흑돼지 구이",lkm:10,emoji:"🐷"},
+    {destId:2,name:"해운대 해수욕장",pa:0,py:0,pc:0,dur:3,desc:"대한민국 대표 해변",lkm:5,emoji:"🏖️"},
+    {destId:2,name:"감천문화마을",pa:0.5,py:0.3,pc:0,dur:2,desc:"알록달록 계단식 마을",lkm:15,emoji:"🎨"},
+    {destId:2,name:"자갈치 시장 투어",pa:4,py:3,pc:2,dur:2,desc:"싱싱한 해산물 시장",lkm:10,emoji:"🦐"},
+    {destId:2,name:"광안대교 야경 크루즈",pa:2.5,py:2,pc:1.5,dur:2,desc:"부산 야경 해상 투어",lkm:8,emoji:"🌉"},
+    {destId:3,name:"불국사\xB7석굴암",pa:1,py:0.7,pc:0.3,dur:3,desc:"신라 천년의 불교 유산",lkm:15,emoji:"🛕"},
+    {destId:3,name:"첨성대 야경",pa:0,py:0,pc:0,dur:1.5,desc:"동양 최고 천문대",lkm:5,emoji:"🌃"},
+    {destId:3,name:"황리단길 맛투어",pa:2,py:1.5,pc:1,dur:2,desc:"감성 카페와 맛집 골목",lkm:3,emoji:"☕"},
+    {destId:3,name:"경주월드",pa:4,py:3.5,pc:2.5,dur:4,desc:"테마파크 & 워터파크",lkm:10,emoji:"🎢"},
+    {destId:4,name:"안목 카페거리",pa:1.5,py:1,pc:0.5,dur:2,desc:"바다 뷰 커피 명소",lkm:5,emoji:"☕"},
+    {destId:4,name:"정동진 일출",pa:0,py:0,pc:0,dur:2,desc:"동해 일출 명소",lkm:20,emoji:"🌅"},
+    {destId:4,name:"초당 순두부 마을",pa:1.5,py:1,pc:0.5,dur:1.5,desc:"강릉 대표 먹거리",lkm:8,emoji:"🍲"},
+    {destId:4,name:"서핑 체험",pa:5,py:4,pc:3,dur:3,desc:"동해 파도에서 서핑",lkm:10,emoji:"🏄"},
+    {destId:5,name:"밤바다 케이블카",pa:2,py:1.5,pc:1,dur:1.5,desc:"바다 위 야경 케이블카",lkm:5,emoji:"🚡"},
+    {destId:5,name:"향일암",pa:0,py:0,pc:0,dur:2,desc:"남해 절벽 위 사찰",lkm:30,emoji:"🛕"},
+    {destId:5,name:"서대회센터 맛투어",pa:4,py:3,pc:2,dur:2,desc:"갓잡은 활어회",lkm:5,emoji:"🍣"},
+    {destId:5,name:"오동도 동백숲",pa:0,py:0,pc:0,dur:2,desc:"동백꽃이 피는 섬",lkm:3,emoji:"🌺"},
+    {destId:6,name:"한옥마을 산책",pa:0,py:0,pc:0,dur:2,desc:"700여 채 한옥 마을",lkm:2,emoji:"🏠"},
+    {destId:6,name:"비빔밥 체험",pa:2,py:1.5,pc:1,dur:1.5,desc:"전주식 비빔밥 만들기",lkm:3,emoji:"🍚"},
+    {destId:6,name:"전동성당\xB7경기전",pa:0.5,py:0.3,pc:0,dur:2,desc:"조선왕조 역사 유적",lkm:2,emoji:"⛪"},
+    {destId:6,name:"남부시장 야시장",pa:2,py:1.5,pc:1,dur:2,desc:"전주 길거리 먹거리",lkm:3,emoji:"🍢"},
+    {destId:7,name:"설악산 케이블카",pa:1.5,py:1,pc:0.5,dur:2,desc:"설악산 권금성 왕복",lkm:15,emoji:"🚡"},
+    {destId:7,name:"속초 중앙시장",pa:2,py:1.5,pc:1,dur:2,desc:"닭강정\xB7순대\xB7만두",lkm:3,emoji:"🍗"},
+    {destId:7,name:"청초호 요트 투어",pa:3,py:2.5,pc:2,dur:1.5,desc:"호수와 바다 유람",lkm:5,emoji:"⛵"},
+    {destId:7,name:"영금정 일출",pa:0,py:0,pc:0,dur:1.5,desc:"속초 대표 일출 명소",lkm:3,emoji:"🌅"},
+    {destId:8,name:"동피랑 벽화마을",pa:0,py:0,pc:0,dur:2,desc:"알록달록 벽화",lkm:3,emoji:"🎨"},
+    {destId:8,name:"통영 케이블카",pa:1.5,py:1,pc:0.5,dur:1.5,desc:"한려수도 파노라마",lkm:8,emoji:"🚡"},
+    {destId:8,name:"충무김밥\xB7꿀빵 투어",pa:1.5,py:1,pc:0.5,dur:2,desc:"통영 로컬 먹거리",lkm:3,emoji:"🍙"},
+    {destId:8,name:"한산대첩 기념관",pa:0.5,py:0.3,pc:0,dur:2,desc:"이순신 역사 체험",lkm:20,emoji:"⚔️"},
+    {destId:9,name:"죽녹원 산책",pa:0.5,py:0.3,pc:0,dur:2,desc:"대나무 숲 힐링",lkm:3,emoji:"🎍"},
+    {destId:9,name:"메타세쿼이아 가로수길",pa:0,py:0,pc:0,dur:1.5,desc:"2km 가로수",lkm:10,emoji:"🌲"},
+    {destId:9,name:"담양 떡갈비 맛투어",pa:2,py:1.5,pc:1,dur:1.5,desc:"담양 대표 먹거리",lkm:3,emoji:"🍖"},
+    {destId:9,name:"소쇄원",pa:0.5,py:0.3,pc:0,dur:1.5,desc:"조선 대표 민간 정원",lkm:12,emoji:"🏞️"},
+    {destId:10,name:"하회마을",pa:0.5,py:0.3,pc:0,dur:3,desc:"유네스코 세계문화유산",lkm:20,emoji:"🏘️"},
+    {destId:10,name:"안동 찜닭골목",pa:2.5,py:2,pc:1,dur:1.5,desc:"안동 원조 찜닭",lkm:3,emoji:"🍗"},
+    {destId:10,name:"도산서원",pa:0.5,py:0.3,pc:0,dur:2,desc:"퇴계 이황 서원",lkm:25,emoji:"📚"},
+    {destId:10,name:"하회별신굿탈놀이",pa:1,py:0.7,pc:0.3,dur:1.5,desc:"전통 탈놀이 관람",lkm:20,emoji:"🎭"},
+    {destId:11,name:"센소지(아사쿠사)",pa:0,py:0,pc:0,dur:2,desc:"도쿄 대표 사찰",lkm:0,emoji:"⛩️"},
+    {destId:11,name:"하라주쿠·시부야",pa:2,py:1.5,pc:1,dur:3,desc:"트렌디 쇼핑·카페",lkm:0,emoji:"🛍️"},
+    {destId:11,name:"쓰키지 시장 맛투어",pa:3,py:2,pc:1.5,dur:2,desc:"신선한 초밥·해산물",lkm:0,emoji:"🍣"},
+    {destId:11,name:"도쿄 디즈니랜드",pa:8,py:6,pc:4,dur:8,desc:"꿈의 테마파크",lkm:0,emoji:"🏰"},
+    {destId:12,name:"도톤보리 맛투어",pa:3,py:2,pc:1.5,dur:2,desc:"오코노미야끼·타코야끼",lkm:0,emoji:"🐙"},
+    {destId:12,name:"오사카성",pa:0.6,py:0.4,pc:0,dur:2,desc:"도요토미 역사 유산",lkm:0,emoji:"🏯"},
+    {destId:12,name:"USJ 유니버설",pa:7,py:5.5,pc:4,dur:8,desc:"해리포터·닌텐도월드",lkm:0,emoji:"🎢"},
+    {destId:12,name:"쿠로몬 시장",pa:2,py:1.5,pc:1,dur:2,desc:"오사카의 부엌",lkm:0,emoji:"🦐"},
+    {destId:13,name:"하카타 라멘거리",pa:1.5,py:1,pc:0.5,dur:2,desc:"돈코쓰 라멘 본고장",lkm:0,emoji:"🍜"},
+    {destId:13,name:"텐진 쇼핑거리",pa:2,py:1.5,pc:1,dur:3,desc:"후쿠오카 최대 번화가",lkm:0,emoji:"🛍️"},
+    {destId:13,name:"다자이후 텐만구",pa:0,py:0,pc:0,dur:2,desc:"학문의 신 신사",lkm:0,emoji:"⛩️"},
+    {destId:13,name:"캐널시티 하카타",pa:1,py:0.7,pc:0.5,dur:2,desc:"복합 쇼핑몰",lkm:0,emoji:"🏬"},
+    {destId:14,name:"왕궁·왓프라깨우",pa:0.5,py:0.3,pc:0,dur:3,desc:"태국 대표 사원",lkm:0,emoji:"🛕"},
+    {destId:14,name:"카오산로드",pa:1,py:0.7,pc:0.5,dur:2,desc:"배낭여행자 거리",lkm:0,emoji:"🎉"},
+    {destId:14,name:"짜뚜짝 주말시장",pa:2,py:1.5,pc:1,dur:3,desc:"세계 최대 주말시장",lkm:0,emoji:"🛒"},
+    {destId:14,name:"왓아룬(새벽사원)",pa:0.5,py:0.3,pc:0,dur:2,desc:"차오프라야강 야경",lkm:0,emoji:"✨"},
+    {destId:15,name:"미케비치",pa:0,py:0,pc:0,dur:3,desc:"다낭 대표 해변",lkm:0,emoji:"🏖️"},
+    {destId:15,name:"바나힐 테마파크",pa:3,py:2,pc:1,dur:6,desc:"골든브릿지·놀이공원",lkm:0,emoji:"🌉"},
+    {destId:15,name:"호이안 올드타운",pa:0.5,py:0.3,pc:0,dur:4,desc:"등불의 도시 야경",lkm:0,emoji:"🏮"},
+    {destId:15,name:"미선유적지",pa:1.5,py:1,pc:0.5,dur:3,desc:"참파 왕국 유적",lkm:0,emoji:"🏛️"},
+    {destId:16,name:"마리나베이 샌즈",pa:2,py:1.5,pc:1,dur:3,desc:"스카이파크·분수쇼",lkm:0,emoji:"🏙️"},
+    {destId:16,name:"가든스바이더베이",pa:2.5,py:2,pc:1,dur:3,desc:"슈퍼트리·클라우드포레스트",lkm:0,emoji:"🌳"},
+    {destId:16,name:"센토사섬",pa:5,py:3.5,pc:2.5,dur:6,desc:"유니버설·아쿠아리움",lkm:0,emoji:"🎢"},
+    {destId:16,name:"차이나타운·클락키",pa:2,py:1.5,pc:1,dur:2,desc:"로컬 맛집·야경",lkm:0,emoji:"🍜"},
+    {destId:17,name:"에펠탑",pa:2.5,py:1.5,pc:0.5,dur:3,desc:"파리의 상징",lkm:0,emoji:"🗼"},
+    {destId:17,name:"루브르 박물관",pa:1.5,py:1,pc:0,dur:4,desc:"모나리자·세계 최대 미술관",lkm:0,emoji:"🖼️"},
+    {destId:17,name:"샹젤리제·개선문",pa:1,py:0.7,pc:0,dur:3,desc:"세계에서 가장 아름다운 거리",lkm:0,emoji:"🏛️"},
+    {destId:17,name:"몽마르트·사크레쾨르",pa:0,py:0,pc:0,dur:2,desc:"예술가의 언덕",lkm:0,emoji:"⛪"},
+    {destId:18,name:"와이키키 비치",pa:0,py:0,pc:0,dur:3,desc:"세계적인 해변",lkm:0,emoji:"🏖️"},
+    {destId:18,name:"다이아몬드헤드",pa:0.5,py:0.3,pc:0,dur:3,desc:"오아후 화산 트레일",lkm:0,emoji:"🌋"},
+    {destId:18,name:"노스쇼어 투어",pa:3,py:2,pc:1,dur:6,desc:"서핑 성지·새우트럭",lkm:0,emoji:"🏄"},
+    {destId:18,name:"진주만 기념관",pa:2,py:1.5,pc:1,dur:3,desc:"역사 체험",lkm:0,emoji:"⚓"},
+    {destId:19,name:"투몬비치",pa:0,py:0,pc:0,dur:3,desc:"에메랄드빛 해변",lkm:0,emoji:"🏖️"},
+    {destId:19,name:"사랑의 절벽",pa:0.5,py:0.3,pc:0,dur:1.5,desc:"차모로 전설의 명소",lkm:0,emoji:"💕"},
+    {destId:19,name:"차모로 야시장",pa:2,py:1.5,pc:1,dur:2,desc:"로컬 먹거리 천국",lkm:0,emoji:"🍖"},
+    {destId:19,name:"스노클링 투어",pa:5,py:3.5,pc:2.5,dur:4,desc:"열대어와 산호초",lkm:0,emoji:"🤿"},
+    {destId:20,name:"우붓 테라스",pa:1,py:0.7,pc:0.3,dur:3,desc:"테갈랄랑 라이스테라스",lkm:0,emoji:"🌾"},
+    {destId:20,name:"꾸따비치 선셋",pa:0,py:0,pc:0,dur:3,desc:"발리 대표 해변",lkm:0,emoji:"🌅"},
+    {destId:20,name:"울루와뚜 사원",pa:0.5,py:0.3,pc:0,dur:2,desc:"절벽 위 힌두 사원",lkm:0,emoji:"🛕"},
+    {destId:20,name:"발리 스파 체험",pa:3,py:2,pc:1,dur:3,desc:"전통 발리니즈 마사지",lkm:0,emoji:"💆"},
+  ],
+  accoms:[
+    {destId:1,name:"제주 해변 리조트",emoji:"🏖️",type:"리조트"},{destId:2,name:"해운대 오션뷰 호텔",emoji:"🏨",type:"호텔"},
+    {destId:3,name:"경주 한옥 스테이",emoji:"🏡",type:"한옥"},{destId:4,name:"강릉 바다 펜션",emoji:"🏠",type:"펜션"},
+    {destId:5,name:"여수 항구뷰 호텔",emoji:"🏨",type:"호텔"},{destId:6,name:"전주 한옥마을 게스트하우스",emoji:"🏡",type:"한옥"},
+    {destId:7,name:"속초 설악 리조트",emoji:"🏔️",type:"리조트"},{destId:8,name:"통영 마리나 펜션",emoji:"⛵",type:"펜션"},
+    {destId:9,name:"담양 대나무숲 펜션",emoji:"🎍",type:"펜션"},{destId:10,name:"안동 고택 스테이",emoji:"🏯",type:"고택"},
+    {destId:11,name:"도쿄 시부야 호텔",emoji:"🏨",type:"호텔"},{destId:12,name:"오사카 난바 호텔",emoji:"🏨",type:"호텔"},
+    {destId:13,name:"후쿠오카 하카타 호텔",emoji:"🏨",type:"호텔"},{destId:14,name:"방콕 수쿰빗 호텔",emoji:"🏨",type:"호텔"},
+    {destId:15,name:"다낭 미케비치 리조트",emoji:"🏖️",type:"리조트"},{destId:16,name:"싱가포르 마리나 호텔",emoji:"🏨",type:"호텔"},
+    {destId:17,name:"파리 샹젤리제 호텔",emoji:"🏨",type:"호텔"},{destId:18,name:"하와이 와이키키 리조트",emoji:"🌺",type:"리조트"},
+    {destId:19,name:"괌 투몬 리조트",emoji:"🏝️",type:"리조트"},{destId:20,name:"발리 우붓 빌라",emoji:"🌴",type:"빌라"},
+  ],
+  mealSpots:[
+    {destId:1,lunch:"🥩 흑돼지 구이",dinner:"🦐 해산물 뚝배기"},{destId:2,lunch:"🍜 밀면·돼지국밥",dinner:"🦐 자갈치 활어회"},
+    {destId:3,lunch:"🍚 경주 쌈밥정식",dinner:"🥢 황남빵·교리김밥"},{destId:4,lunch:"🥟 초당 순두부",dinner:"🍲 감자옹심이"},
+    {destId:5,lunch:"🍣 갓잡은 활어회",dinner:"🦐 게장백반"},{destId:6,lunch:"🍚 전주 비빔밥",dinner:"🍢 남부시장 먹거리"},
+    {destId:7,lunch:"🍗 속초 닭강정",dinner:"🦐 아바이순대·물회"},{destId:8,lunch:"🍙 충무김밥·꿀빵",dinner:"🦐 멍게비빔밥"},
+    {destId:9,lunch:"🍖 담양 떡갈비",dinner:"🍲 대통밥"},{destId:10,lunch:"🍗 안동 찜닭",dinner:"🍜 간고등어 정식"},
+    {destId:11,lunch:"🍣 쓰키지 초밥",dinner:"🍜 라멘·이자카야"},{destId:12,lunch:"🐙 타코야끼·오코노미야끼",dinner:"🍣 회전초밥"},
+    {destId:13,lunch:"🍜 하카타 돈코쓰 라멘",dinner:"🍢 야타이 포장마차"},{destId:14,lunch:"🍜 팟타이·쏨탐",dinner:"🦐 톰얌꿍"},
+    {destId:15,lunch:"🍜 분짜·쌀국수",dinner:"🦐 반세오·해산물"},{destId:16,lunch:"🍗 하이난 치킨라이스",dinner:"🦐 칠리크랩"},
+    {destId:17,lunch:"🥐 크루아상·키슈",dinner:"🥩 프렌치 비스트로"},{destId:18,lunch:"🍔 로코모코",dinner:"🐟 포케볼·해산물"},
+    {destId:19,lunch:"🍔 차모로 BBQ",dinner:"🦐 레드랍스터"},{destId:20,lunch:"🍛 나시고렝",dinner:"🐟 씨푸드 그릴"},
+  ],
+  basePacking:[
+    {id:1,name:"여권/신분증",cat:"서류",desc:"해외·제주 항공 필수",req:"필수",season:"전체"},
+    {id:2,name:"운전면허증",cat:"서류",desc:"렌트카 필수 (해외: 국제면허증)",req:"필수",season:"전체"},
+    {id:3,name:"지갑/카드",cat:"서류",desc:"현금, 카드, 외화",req:"필수",season:"전체"},
+    {id:4,name:"핸드폰 충전기",cat:"전자기기",desc:"보조배터리 포함",req:"필수",season:"전체"},
+    {id:5,name:"카메라",cat:"전자기기",desc:"스마트폰 대체 가능",req:"선택",season:"전체"},
+    {id:6,name:"보조배터리",cat:"전자기기",desc:"장시간 외출 필수",req:"권장",season:"전체"},
+    {id:7,name:"여행용 캐리어",cat:"가방",desc:"1박 이상 시",req:"필수",season:"전체"},
+    {id:8,name:"백팩/보조가방",cat:"가방",desc:"당일 외출용",req:"권장",season:"전체"},
+    {id:9,name:"세면도구",cat:"위생용품",desc:"칫솔 치약 샴푸",req:"필수",season:"전체"},
+    {id:10,name:"수건",cat:"위생용품",desc:"숙소 미비 대비",req:"권장",season:"전체"},
+    {id:11,name:"자외선 차단제",cat:"위생용품",desc:"SPF50+ 야외활동",req:"권장",season:"여름"},
+    {id:12,name:"상비약",cat:"건강",desc:"두통약 소화제 밴드 멀미약",req:"필수",season:"전체"},
+    {id:13,name:"마스크",cat:"건강",desc:"대중교통 실내용",req:"권장",season:"전체"},
+    {id:14,name:"손소독제",cat:"건강",desc:"휴대용",req:"권장",season:"전체"},
+    {id:15,name:"우산/우비",cat:"날씨대비",desc:"비 대비",req:"권장",season:"전체"},
+    {id:16,name:"선글라스",cat:"날씨대비",desc:"운전 시 유용",req:"선택",season:"여름"},
+    {id:17,name:"모자",cat:"날씨대비",desc:"햇볕 또는 방한",req:"선택",season:"전체"},
+    {id:18,name:"방한용품",cat:"날씨대비",desc:"목도리 장갑 핫팩",req:"필수",season:"겨울"},
+    {id:19,name:"여벌 옷",cat:"의류",desc:"일수+1벌",req:"필수",season:"전체"},
+    {id:20,name:"잠옷",cat:"의류",desc:"숙소 취침용",req:"권장",season:"전체"},
+    {id:21,name:"수영복",cat:"의류",desc:"해수욕장 워터파크",req:"선택",season:"여름"},
+    {id:22,name:"등산화/운동화",cat:"의류",desc:"트레킹 등산",req:"권장",season:"전체"},
+    {id:23,name:"슬리퍼",cat:"의류",desc:"숙소 해변용",req:"선택",season:"전체"},
+    {id:24,name:"간식/음료",cat:"식품",desc:"이동 중 간식",req:"선택",season:"전체"},
+    {id:25,name:"텀블러/물병",cat:"식품",desc:"환경 보호",req:"권장",season:"전체"},
+    {id:26,name:"차량용 충전기",cat:"차량용품",desc:"렌트카 내 충전",req:"권장",season:"전체"},
+    {id:27,name:"네비 거치대",cat:"차량용품",desc:"핸드폰 네비",req:"권장",season:"전체"},
+    {id:28,name:"쓰레기봉투",cat:"차량용품",desc:"차량 내 정리",req:"선택",season:"전체"},
+    {id:29,name:"돗자리",cat:"레저용품",desc:"공원 해변 피크닉",req:"선택",season:"전체"},
+    {id:30,name:"유아용품",cat:"유아용품",desc:"아동 동반 시 유모차 등",req:"필수",season:"전체"},
+    {id:31,name:"멀티어댑터",cat:"전자기기",desc:"해외 콘센트 필수",req:"필수",season:"전체"},
+    {id:32,name:"여행자 보험증",cat:"서류",desc:"해외여행 보험 가입",req:"권장",season:"전체"},
+  ]
+};
+
+function initDate(){const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');document.getElementById('startDate').value=`${y}-${m}-${dd}`}
+initDate();
+
+function getSeason(dateStr,days){
+  if(!dateStr)return{type:'off',label:'비수기',mult:1.0,peakDays:0,totalDays:days};
+  const start=new Date(dateStr);
+  let peakD=0,semiD=0;
+  for(let i=0;i<days;i++){
+    const d=new Date(start);d.setDate(d.getDate()+i);
+    const m=d.getMonth()+1,day=d.getDate(),dow=d.getDay();
+    const isPeak=(m===7&&day>=20)||(m===8&&day<=20)||(m===12&&day>=23)||(m===1&&day<=5);
+    const isSemi=(m===7&&day>=1&&day<20)||(m===8&&day>20)||(m===4)||(m===5&&day<=5)||(m===9&&day>=10&&day<=20)||(m===10&&day>=1&&day<=10)||(m===12&&day>=15&&day<23)||(dow===5||dow===6);
+    if(isPeak)peakD++;else if(isSemi)semiD++;
+  }
+  const peakR=peakD/days,semiR=semiD/days;
+  if(peakR>=0.5)return{type:'peak',label:'성수기',mult:1.5,peakDays:peakD,semiDays:semiD,totalDays:days,desc:'숙소·렌트카·항공 50% 할증'};
+  if(peakR>0||semiR>=0.4)return{type:'semi',label:'준성수기',mult:1.25,peakDays:peakD,semiDays:semiD,totalDays:days,desc:'숙소·렌트카·항공 25% 할증'};
+  return{type:'off',label:'비수기',mult:1.0,peakDays:peakD,semiDays:semiD,totalDays:days,desc:'정상 요금'};
+}
+let curSeason={type:'off',label:'비수기',mult:1.0};
+
+const MA=1.0,MY=0.8,MC=0.5;
+function fc(km,eff){return(km/eff)*(FP/10000)}
+function acCost(d,p,n){if(!n)return{cost:0,desc:"당일치기"};if(p<=2){const r=Math.ceil(p/2);return{cost:d.a2*r*n,desc:`2인실${r}\xD7${n}박`}}if(p<=8){const r4=Math.floor(p/4),rem=p-r4*4,r2=Math.ceil(rem/2),c=(d.a4*r4+d.a2*r2)*n,pts=[];if(r4)pts.push(`4인실${r4}`);if(r2)pts.push(`2인실${r2}`);return{cost:c,desc:pts.join('+')+`\xD7${n}박`}}return{cost:d.ad*p*n,desc:`단체${p}인\xD7${n}박`}}
+
+function calc(dest,ad,yt,ch,days,oid){
+  const tp=ad+yt+ch;if(tp<1)return null;
+  const nights=Math.max(0,days-1);
+  const acts=D.acts.filter(a=>a.destId===dest.id),apd=Math.min(2,acts.length),sel=[];
+  for(let d=0;d<days;d++)for(let a=0;a<apd;a++)sel.push(acts[(d*apd+a)%acts.length]);
+  const ac=acCost(dest,tp,nights);
+  const mpm=dest.mi*(MA*ad+MY*yt+MC*ch),meals=mpm*days*3;
+  const actC=sel.reduce((s,a)=>s+a.pa*ad+a.py*yt+a.pc*ch,0);
+
+  const sm=curSeason.mult;
+  const acAdj=ac.cost*sm;
+  const forceRent=!canOwnCar(dest);
+
+  if(dest.overseas){
+    const o=ORIGINS.find(x=>x.id===oid);
+    const csAir=getCS(tp);
+    function csAF(km){let f=0;if(csAir.ownN)f+=fc(km,OWN_CAR.fuelEff)*csAir.ownN;if(csAir.rentN)f+=fc(km,csAir.rc.fuelEff)*csAir.rentN;return f}
+    const airFuel=csAF(o.airDist*2),airToll=o.airToll*2*csAir.totN;
+    const airCar=airFuel+airToll;
+    const flight=dest.flightPP*tp*sm,localT=dest.localPD*days;
+    const tr=flight+localT+airCar;
+    return{rental:0,fuel:airFuel,toll:airToll,ferry:0,park:0,flight,localT,airCar,airDist:o.airDist,tr,acC:acAdj,acD:ac.desc+(sm>1?' ('+curSeason.label+')':''),meals,actC,total:tr+acAdj+meals+actC,cn:carMode==='own'?OWN_CAR.name:csAir.label,nc:csAir.totN,dk:o.airDist,lkm:0,sel,mi:dest.mi,on:o.name,overseas:true,seasonMult:sm,forced:false};
+  }
+  const cs=getCS(tp,forceRent);
+  function csF(km){let f=0;if(cs.ownN)f+=fc(km,OWN_CAR.fuelEff)*cs.ownN;if(cs.rentN)f+=fc(km,cs.rc.fuelEff)*cs.rentN;return f}
+  const ren=cs.rentN&&cs.rc?cs.rc.daily*days*cs.rentN*sm:0;
+  const o=ORIGINS.find(x=>x.id===oid),dk=o.dist[dest.id],tb=o.toll[dest.id];
+  const lf=csF(dk*2),toll=tb*2*cs.totN;
+  const ferry=dest.fc*cs.totN+dest.fa*ad+dest.fy*yt+dest.fch*ch;
+  const lkm=sel.reduce((s,a)=>s+a.lkm,0),locF=csF(lkm),park=1*days*cs.totN;
+  const tr=ren+lf+toll+ferry+locF+park;
+  return{rental:ren,fuel:lf+locF,toll,ferry,park,tr,acC:acAdj,acD:ac.desc+(sm>1?' ('+curSeason.label+')':''),meals,actC,total:tr+acAdj+meals+actC,cn:cs.label,nc:cs.totN,dk,lkm,sel,mi:dest.mi,on:o.name,overseas:false,seasonMult:sm,forced:cs.forced};
+}
+
+function fmt(n){return n.toFixed(1)+'만원'}
+function fK(n){return n.toLocaleString()+'km'}
+let results=[],selDest=null,cO='sejong',cA=2,cY=1,cC=1,selectedDestId='all';
+
+let families=[],curFamily=null,ratings={},familyPacking={},reviews={},visited={};
+function loadState(){try{const s=localStorage.getItem('ai_travel_v5');if(s){const d=JSON.parse(s);families=d.families||[];curFamily=d.curFamily||null;ratings=d.ratings||{};familyPacking=d.familyPacking||{};reviews=d.reviews||{};visited=d.visited||{}}}catch(e){}}
+function saveState(){try{localStorage.setItem('ai_travel_v5',JSON.stringify({families,curFamily,ratings,familyPacking,reviews,visited}))}catch(e){}}
+loadState();
+if(!families.length||families.includes('우리 가족')){families=['아빠','엄마','아들','딸'];curFamily='아빠';saveState()}
+if(!curFamily)curFamily=families[0];
+
+function getRating(family,destId){return(ratings[family]&&ratings[family][destId])||0}
+function setRating(family,destId,val){if(!ratings[family])ratings[family]={};ratings[family][destId]=val;saveState()}
+function getAvg(destId){if(!families.length)return 0;const vals=families.map(f=>getRating(f,destId)).filter(v=>v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0}
+function getVoters(destId){return families.filter(f=>getRating(f,destId)>0).length}
+function isVisited(family,destId){return!!(visited[family]&&visited[family][destId])}
+function markVisited(family,destId,val){if(!visited[family])visited[family]={};if(val)visited[family][destId]=true;else delete visited[family][destId];saveState()}
+
+function updateDestSelect(){
+  const sel=document.getElementById('destSelect');
+  const dom=D.dest.filter(d=>!d.overseas),ovs=D.dest.filter(d=>d.overseas);
+  sel.innerHTML=`<option value="all">전체 비교 (20곳)</option><optgroup label="🇰🇷 국내 (${dom.length}곳)">`+
+    dom.map(d=>{const avg=getAvg(d.id),vt=getVoters(d.id);return`<option value="${d.id}">${d.emoji} ${d.name}${avg?' ★'+avg.toFixed(1):''}${vt?' ('+vt+'가족)':''}</option>`}).join('')+
+    `</optgroup><optgroup label="🌏 해외 (${ovs.length}곳)">`+
+    ovs.map(d=>{const avg=getAvg(d.id),vt=getVoters(d.id);return`<option value="${d.id}">${d.emoji} ${d.name}${avg?' ★'+avg.toFixed(1):''}${vt?' ('+vt+'가족)':''}</option>`}).join('')+
+    `</optgroup>`;
+  sel.value=selectedDestId;
+  updateDestRatingBox();
+}
+function updateDestRatingBox(){
+  const box=document.getElementById('destRatingBox');
+  if(selectedDestId==='all'){box.hidden=true;return}
+  const d=D.dest.find(x=>x.id===parseInt(selectedDestId));if(!d){box.hidden=true;return}
+  const avg=getAvg(d.id),vt=getVoters(d.id);
+  box.hidden=false;
+  const stars='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+  const extra=d.overseas?`✈️ 항공 ~${d.flightPP}만원/인`:d.id===1?'🚗 렌트카 이동 (자차 불가)':`🚗 ${carMode==='own'?'자차':'렌트카'} 이동`;
+  box.innerHTML=`<span style="font-size:1.3rem">${d.emoji}</span><b>${d.name}</b><span class="drb-stars">${stars}</span><span class="drb-info">${avg?avg.toFixed(1)+'점':'미평가'} · ${vt}가족 평가 · ${extra}</span>${d.overseas?'<span class="overseas-tag">해외</span>':''}`;
+}
+
+function renderFamilyBar(containerId,onSelect){
+  const c=document.getElementById(containerId);if(!c)return;
+  c.innerHTML=families.map(f=>`<button class="family-chip${f===curFamily?' active':''}" data-f="${f}">${f}<span class="remove" data-rf="${f}">\xD7</span></button>`).join('')+`<button class="add-family" id="addFam_${containerId}">+ 가족 추가</button>`;
+  c.querySelectorAll('.family-chip').forEach(btn=>{
+    btn.addEventListener('click',e=>{if(e.target.classList.contains('remove'))return;curFamily=btn.dataset.f;saveState();if(onSelect)onSelect()});
+    btn.querySelector('.remove').addEventListener('click',e=>{
+      e.stopPropagation();const fn=e.target.dataset.rf;if(families.length<=1)return;
+      families=families.filter(x=>x!==fn);delete ratings[fn];delete familyPacking[fn];delete reviews[fn];delete visited[fn];
+      if(curFamily===fn)curFamily=families[0];saveState();if(onSelect)onSelect();
+    });
+  });
+  document.getElementById(`addFam_${containerId}`).addEventListener('click',()=>{
+    const name=prompt('가족 이름을 입력하세요:');if(name&&name.trim()&&!families.includes(name.trim())){families.push(name.trim());curFamily=name.trim();saveState();if(onSelect)onSelect()}
+  });
+}
+
+function renderRating(){
+  renderFamilyBar('familyBar',renderRating);
+  const g=document.getElementById('ratingGrid');
+  g.innerHTML=D.dest.map(d=>{
+    const r=getRating(curFamily,d.id),avg=getAvg(d.id);
+    return `<div class="rating-card"><div class="rating-emoji">${d.emoji}</div><div class="rating-info"><h3>${d.name}${d.overseas?'<span class="overseas-tag">해외</span>':''}</h3><div class="r-region">${d.region}</div><div class="stars">${[1,2,3,4,5].map(s=>`<span class="star${s<=r?' filled':''}" data-d="${d.id}" data-s="${s}">★</span>`).join('')}</div></div><div class="rating-avg"><div class="avg-num">${avg?avg.toFixed(1):'-'}</div><div class="avg-label">평균</div></div></div>`;
+  }).join('');
+  g.querySelectorAll('.star').forEach(s=>{
+    s.addEventListener('click',()=>{setRating(curFamily,parseInt(s.dataset.d),parseInt(s.dataset.s));renderRating();rItin();updateDestSelect()});
+  });
+  renderPriority();
+}
+
+function renderPriority(){
+  const ranked=D.dest.map(d=>({...d,avg:getAvg(d.id),voters:getVoters(d.id)})).sort((a,b)=>b.avg-a.avg||b.voters-a.voters);
+  document.getElementById('priorityList').innerHTML=ranked.map((d,i)=>{
+    const stars='★'.repeat(Math.round(d.avg))+'☆'.repeat(5-Math.round(d.avg));
+    const details=families.map(f=>{const r=getRating(f,d.id);return r?`${f}: ${'★'.repeat(r)}`:null}).filter(Boolean).join(' \xB7 ');
+    return `<div class="priority-item"><div class="priority-rank">${i+1}</div><div class="priority-emoji">${d.emoji}</div><div class="priority-info"><h3>${d.name}${d.overseas?' <span class="overseas-tag">해외</span>':''} <span style="font-size:0.75rem;color:var(--fg-muted)">${d.region}</span></h3><div class="p-stars">${stars} ${d.avg?d.avg.toFixed(1)+'점':'-'} (${d.voters}가족 평가)</div><div class="p-detail">${details||'아직 평가 없음'}</div></div></div>`;
+  }).join('');
+}
+
+let packFilter='전체',assignFilter='전체';
+const PERSONAL_CATS=["의류","위생용품","건강"];
+function getFamilyPacking(family){if(!familyPacking[family])familyPacking[family]={checked:[],custom:[],assigns:{},deleted:[]};if(!familyPacking[family].deleted)familyPacking[family].deleted=[];return familyPacking[family]}
+function getAssign(fp,itemId){
+  if(fp.assigns&&fp.assigns[itemId])return fp.assigns[itemId];
+  const item=D.basePacking.find(p=>p.id===itemId);
+  if(item&&PERSONAL_CATS.includes(item.cat))return'각자';
+  return'미배정';
+}
+function autoAssign(){
+  const fp=getFamilyPacking(curFamily);if(!fp.assigns)fp.assigns={};
+  const sharedItems=D.basePacking.filter(p=>!PERSONAL_CATS.includes(p.cat));
+  D.basePacking.forEach(p=>{if(PERSONAL_CATS.includes(p.cat))fp.assigns[p.id]='각자'});
+  sharedItems.forEach((p,i)=>{fp.assigns[p.id]=families[i%families.length]});
+  fp.custom.forEach((c,i)=>{fp.assigns[1000+i]=families[(sharedItems.length+i)%families.length]});
+  saveState();renderPacking();
+}
+function renderPacking(){
+  renderFamilyBar('packFamilyBar',()=>{assignFilter=curFamily;renderPacking()});
+  const fp=getFamilyPacking(curFamily);
+  const hasAssigns=fp.assigns&&Object.keys(fp.assigns).length>0;
+  if(hasAssigns&&assignFilter==='전체')assignFilter=curFamily;
+  const allItemsRaw=[...D.basePacking,...fp.custom.map((c,i)=>({id:1000+i,name:c,cat:"추가 항목",desc:"직접 추가한 항목",req:"추가",season:"전체"}))];
+  const allItems=allItemsRaw.filter(p=>!fp.deleted.includes(p.id));
+  const deletedItems=allItemsRaw.filter(p=>fp.deleted.includes(p.id));
+  const cats=['전체',...new Set(allItems.map(p=>p.cat))];
+  document.getElementById('packFilters').innerHTML=cats.map(c=>`<button class="pack-filter${c===packFilter?' active':''}" data-cat="${c}">${c}</button>`).join('');
+  document.querySelectorAll('.pack-filter').forEach(b=>{b.addEventListener('click',()=>{packFilter=b.dataset.cat;renderPacking()})});
+  const assignees=['전체','각자',...families];
+  document.getElementById('assignFilters').innerHTML=assignees.map(a=>`<button class="assign-filter${a===assignFilter?' active':''}" data-af="${a}">${a==='전체'?'👥 전체':a==='각자'?'🧑 각자':'👤 '+a}</button>`).join('');
+  document.querySelectorAll('.assign-filter').forEach(b=>{b.addEventListener('click',()=>{assignFilter=b.dataset.af;renderPacking()})});
+  let items=packFilter==='전체'?allItems:allItems.filter(p=>p.cat===packFilter);
+  if(assignFilter!=='전체'){
+    if(families.includes(assignFilter)){items=items.filter(p=>{const a=getAssign(fp,p.id);return a===assignFilter||a==='각자'})}
+    else{items=items.filter(p=>getAssign(fp,p.id)===assignFilter)}
+  }
+  const g=document.getElementById('packGrid');
+  g.innerHTML=items.map(p=>{
+    const ck=fp.checked.includes(p.id),asn=getAssign(fp,p.id);
+    const asnClass=asn==='각자'?'pa-each':'pa-fam';
+    return `<div class="pack-item${ck?' checked':''}" data-id="${p.id}"><div class="pack-check">${ck?'✓':''}</div><div class="pack-info"><div class="pack-name">${p.name}</div><div class="pack-meta"><span class="req req-${p.req}">${p.req}</span><span>${p.cat}</span><span>${p.season}</span></div></div><button class="pack-assign ${asnClass}" data-id="${p.id}">${asn==='각자'?'🧑 각자':asn==='미배정'?'—':'👤 '+asn}</button><button class="pack-del" data-id="${p.id}" title="삭제">×</button></div>`;
+  }).join('');
+  g.querySelectorAll('.pack-item').forEach(item=>{
+    item.addEventListener('click',e=>{
+      if(e.target.classList.contains('pack-assign')||e.target.classList.contains('pack-del'))return;
+      const id=parseInt(item.dataset.id);
+      if(fp.checked.includes(id))fp.checked=fp.checked.filter(x=>x!==id);else fp.checked.push(id);
+      saveState();renderPacking();
+    });
+  });
+  g.querySelectorAll('.pack-del').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();const id=parseInt(b.dataset.id);
+      const item=allItemsRaw.find(p=>p.id===id);
+      if(!confirm(`"${item?item.name:id}" 항목을 삭제하시겠습니까?`))return;
+      fp.deleted.push(id);fp.checked=fp.checked.filter(x=>x!==id);saveState();renderPacking();
+    });
+  });
+  g.querySelectorAll('.pack-assign').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();const id=parseInt(b.dataset.id);
+      const opts=['각자',...families];
+      const cur=getAssign(fp,id),ci=opts.indexOf(cur),ni=(ci+1)%opts.length;
+      if(!fp.assigns)fp.assigns={};fp.assigns[id]=opts[ni];saveState();renderPacking();
+    });
+  });
+  const myItems=hasAssigns?allItems.filter(p=>{const a=getAssign(fp,p.id);return a===curFamily||a==='각자'}):allItems;
+  const myTotal=myItems.length,myChecked=myItems.filter(p=>fp.checked.includes(p.id)).length;
+  document.getElementById('packFill').style.width=`${myTotal?myChecked/myTotal*100:0}%`;
+  document.getElementById('packText').textContent=`${curFamily}: ${myChecked}/${myTotal} 준비 완료`;
+  let delHtml='';
+  if(deletedItems.length){
+    delHtml=`<div style="margin-top:12px;padding:10px 14px;background:var(--bg-input);border-radius:var(--radius-sm);font-size:0.78rem"><span style="font-weight:700;color:var(--fg-secondary)">🗑️ 삭제된 항목 (${deletedItems.length}개)</span><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${deletedItems.map(p=>`<button class="pack-restore" data-id="${p.id}" style="padding:3px 10px;border:1.5px dashed var(--border);border-radius:99px;background:none;color:var(--fg-muted);font-family:inherit;font-size:0.72rem;cursor:pointer">↩ ${p.name}</button>`).join('')}</div></div>`;
+  }
+  g.insertAdjacentHTML('afterend',`<div id="packDeleted">${delHtml}</div>`);
+  const prev=document.querySelectorAll('#packDeleted');if(prev.length>1)prev[0].remove();
+  document.querySelectorAll('.pack-restore').forEach(b=>{
+    b.addEventListener('click',()=>{const id=parseInt(b.dataset.id);fp.deleted=fp.deleted.filter(x=>x!==id);saveState();renderPacking()});
+  });
+}
+document.getElementById('autoAssignBtn').addEventListener('click',autoAssign);
+
+document.getElementById('addPackBtn').addEventListener('click',()=>{
+  const inp=document.getElementById('newPackInput'),val=inp.value.trim();
+  if(!val)return;const fp=getFamilyPacking(curFamily);fp.custom.push(val);saveState();inp.value='';renderPacking();
+});
+document.getElementById('newPackInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addPackBtn').click()});
+
+function calculate(){
+  cA=Math.max(0,parseInt(document.getElementById('adults').value)||0);
+  cY=Math.max(0,parseInt(document.getElementById('youth').value)||0);
+  cC=Math.max(0,parseInt(document.getElementById('children').value)||0);
+  if(cA+cY+cC<1){cA=1;document.getElementById('adults').value=1}
+  const days=parseInt(document.getElementById('days').value)||2;
+  const startDate=document.getElementById('startDate').value;
+  curSeason=getSeason(startDate,days);
+  const si=document.getElementById('seasonInfo');
+  if(startDate){
+    si.hidden=false;si.className='season-info '+(curSeason.type==='peak'?'peak-bg':curSeason.type==='semi'?'semi-bg':'off-bg');
+    const badge=`<span class="season-badge ${curSeason.type}">${curSeason.label}</span>`;
+    si.innerHTML=`📅 ${startDate} 출발 ${badge} ${curSeason.desc} ${curSeason.mult>1?`<b style="color:#FF0000">(×${curSeason.mult})</b>`:''}${curSeason.peakDays?` · 성수기 ${curSeason.peakDays}일`:''}${curSeason.semiDays?` · 준성수기 ${curSeason.semiDays}일`:''}`;
+  }else{si.hidden=true}
+  cO=document.getElementById('origin').value;carMode=document.getElementById('carMode').value;
+  const o=ORIGINS.find(x=>x.id===cO),tp=cA+cY+cC;
+  const selDestObj=selectedDestId!=='all'?D.dest.find(dd=>dd.id===parseInt(selectedDestId)):null;
+  const infoForceRent=selDestObj?!canOwnCar(selDestObj):false;
+  cCS=getCS(tp,infoForceRent);
+  document.getElementById('peopleSummary').innerHTML=`👤 총 <span>${tp}명</span> (성인 <span>${cA}</span>명<span style="color:var(--fg-muted);font-weight:400"> 만19세↑</span>${cY?` \xB7 청소년 <span>${cY}</span>명<span style="color:var(--fg-muted);font-weight:400"> 만13~18세</span>`:''} ${cC?` \xB7 아동 <span>${cC}</span>명<span style="color:var(--fg-muted);font-weight:400"> 만12세↓</span>`:''}) \xB7 출발: <span>${o.name}</span>`;
+  let carLabel='';
+  if(selDestObj&&selDestObj.overseas){carLabel='✈️ 해외: 항공+현지교통'}
+  else if(infoForceRent){carLabel=`🚗 렌트카 <span style="color:var(--fg-muted)">(자차 불가)</span>: <span>${cCS.rc.name}</span> · 일 <span>${cCS.rc.daily}만원</span> · 연비 <span>${cCS.rc.fuelEff}km/L</span>${cCS.rentN>1?` · <span>${cCS.rentN}대</span>`:''}`}
+  else{
+    carLabel='🚗 국내: ';
+    if(cCS.ownN&&!cCS.rentN){carLabel+=`<span>${OWN_CAR.name}</span> · 연비 <span>${OWN_CAR.fuelEff}km/L</span> · <span style="color:#4CAF50;font-weight:700">렌트비 없음</span>`}
+    else if(cCS.ownN&&cCS.rentN){carLabel+=`<span>${OWN_CAR.name}</span>(${OWN_CAR.fuelEff}km/L) + <span>${cCS.rc.name}</span>(일 ${cCS.rc.daily}만원·${cCS.rc.fuelEff}km/L)${cCS.rentN>1?' ×'+cCS.rentN:''}`}
+    else{carLabel+=`<span>${cCS.rc.name}</span> · 일 <span>${cCS.rc.daily}만원</span> · 연비 <span>${cCS.rc.fuelEff}km/L</span>${cCS.rentN>1?` · <span>${cCS.rentN}대</span>`:''}`}
+    carLabel+=` &nbsp;|&nbsp; ✈️ 해외: 항공+현지교통`;
+  }
+  document.getElementById('carInfo').innerHTML=carLabel;
+  results=D.dest.map(d=>({...d,cost:calc(d,cA,cY,cC,days,cO),people:tp,ad:cA,yt:cY,ch:cC,days})).sort((a,b)=>a.cost.total-b.cost.total);
+  if(selectedDestId!=='all'){selDest=parseInt(selectedDestId)}else{selDest=results[0].id}
+  const banner=document.getElementById('costBanner');
+  if(selectedDestId!=='all'){
+    const sd=results.find(r=>r.id===parseInt(selectedDestId));
+    if(sd){banner.hidden=false;document.getElementById('costBannerAmount').textContent=Math.round(sd.cost.total)+'만원 예상됨';document.getElementById('costBannerSub').textContent=`${sd.emoji} ${sd.name} · ${days>1?(days-1)+'박 '+days+'일':'당일치기'} · ${tp}명 기준`}
+  }else{
+    const cheapest=results[0],priciest=results[results.length-1];
+    banner.hidden=false;document.getElementById('costBannerAmount').textContent=Math.round(cheapest.cost.total)+'~'+Math.round(priciest.cost.total)+'만원 예상';document.getElementById('costBannerSub').textContent=`최저 ${cheapest.emoji}${cheapest.name} ~ 최고 ${priciest.emoji}${priciest.name} · ${days>1?(days-1)+'박 '+days+'일':'당일치기'} · ${tp}명 기준`;
+  }
+  rComp();rChart();rItinSel();rItin();
+}
+
+function rComp(){
+  const g=document.getElementById('destGrid');
+  g.innerHTML=results.map(r=>{const c=r.cost;
+    const distInfo=c.overseas?`✈️ 항공 ${fmt(c.flight)}`:`${c.on}↔${fK(c.dk)}`;
+    return `<div class="dest-card${r.id===selDest?' selected':''}" data-id="${r.id}"><div class="card-banner banner-${r.id}">${r.emoji}<div class="dist-tag">${distInfo}</div></div><div class="card-body"><h3>${r.name}${r.overseas?'<span class="overseas-tag">해외</span>':''}</h3><div class="region">${r.region}</div>
+    ${c.overseas?
+      `<div class="cost-row"><span class="cost-label">✈️ 항공</span><span class="cost-value">${fmt(c.flight)}</span></div><div class="cost-row"><span class="cost-label">🚌 해외 교통비 <span class="cost-sub">현지교통+공항이동</span></span><span class="cost-value">${fmt(c.localT+c.airCar)}</span></div>`:
+      `<div class="cost-row"><span class="cost-label">🚗 ${c.forced?'렌트카 <span class="cost-sub">(자차 불가)':c.rental>0?(carMode==='own'?'자차+렌트카':'렌트카'):'자차'} <span class="cost-sub">${c.cn}</span></span><span class="cost-value">${c.rental>0?fmt(c.rental):'<span style="color:#4CAF50">무료</span>'}</span></div><div class="cost-row"><span class="cost-label">⛽ 유류비</span><span class="cost-value">${fmt(c.fuel)}</span></div><div class="cost-row"><span class="cost-label">🛣️ 톨비+주차${c.ferry>0?'+카페리':''}</span><span class="cost-value">${fmt(c.toll+c.park+c.ferry)}</span></div>`}
+    <div class="cost-row"><span class="cost-label">🏨 숙소 <span class="cost-sub">${c.acD}</span></span><span class="cost-value">${fmt(c.acC)}</span></div>
+    <div class="cost-row"><span class="cost-label">🍽️ 식비 <span class="cost-sub">\xD7${c.mi}</span></span><span class="cost-value">${fmt(c.meals)}</span></div>
+    <div class="cost-row"><span class="cost-label">🎯 즐길거리</span><span class="cost-value">${fmt(c.actC)}</span></div>
+    <div class="card-total"><span class="total-label">총비용</span><span class="total-value">${fmt(c.total)}</span></div></div></div>`}).join('');
+  g.querySelectorAll('.dest-card').forEach(card=>{card.addEventListener('click',()=>{selDest=parseInt(card.dataset.id);g.querySelectorAll('.dest-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');rItinSel();rItin();document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.tab==='itinerary')t.click()})})});
+}
+
+function rChart(){
+  const ch=document.getElementById('barChart'),lg=document.getElementById('chartLegend'),mx=Math.max(...results.map(r=>r.cost.total));
+  lg.innerHTML=[{c:'var(--accent)',l:'교통'},{c:'var(--green)',l:'숙소'},{c:'var(--yellow)',l:'식비'},{c:'var(--orange)',l:'즐길거리'}].map(x=>`<div class="legend-item"><div class="legend-dot" style="background:${x.c}"></div>${x.l}</div>`).join('');
+  ch.innerHTML=results.map(r=>{const c=r.cost;return `<div class="bar-row"><span class="bar-label">${r.emoji} ${r.name}</span><div class="bar-track"><div style="width:${(c.tr/mx)*100}%;height:100%;background:var(--accent);border-radius:6px 0 0 6px"></div><div style="width:${(c.acC/mx)*100}%;height:100%;background:var(--green)"></div><div style="width:${(c.meals/mx)*100}%;height:100%;background:var(--yellow)"></div><div style="width:${(c.actC/mx)*100}%;height:100%;background:var(--orange);border-radius:0 6px 6px 0"></div></div><span class="bar-amount">${fmt(c.total)}</span></div>`}).join('');
+}
+
+function rItinSel(){document.getElementById('itinSelect').innerHTML=results.map(r=>`<option value="${r.id}"${r.id===selDest?' selected':''}>${r.emoji} ${r.name}${r.overseas?' ✈️':''}</option>`).join('')}
+
+function rItin(){
+  renderFamilyBar('itinFamilyBar',()=>{rItin();renderRating()});
+  const r=results.find(x=>x.id===selDest);if(!r)return;
+  const c=r.cost,d=D.dest.find(x=>x.id===r.id),acts=D.acts.filter(a=>a.destId===r.id),days=r.days,o=ORIGINS.find(x=>x.id===cO);
+  const accom=D.accoms.find(a=>a.destId===r.id),ml=D.mealSpots.find(m=>m.destId===r.id);
+  const avg=getAvg(r.id),vt=getVoters(r.id),myR=getRating(curFamily,r.id);
+
+  const sumItems=c.overseas?
+    [{l:'출발',v:c.on||o.name},{l:'교통',v:'항공+현지'},{l:'항공',v:fmt(c.flight)},{l:'인원',v:`성${r.ad}${r.yt?'/청'+r.yt:''}${r.ch?'/아'+r.ch:''}`},{l:'총비용',v:fmt(c.total)}]:
+    [{l:'출발',v:o.name},{l:'차량',v:c.cn+(c.nc>1?` \xD7${c.nc}`:'')},{l:'왕복',v:fK(c.dk*2)},{l:'인원',v:`성${r.ad}${r.yt?'/청'+r.yt:''}${r.ch?'/아'+r.ch:''}`},{l:'총비용',v:fmt(c.total)}];
+  document.getElementById('itinSummary').innerHTML=sumItems.map(s=>`<div class="s-item"><div class="s-label">${s.l}</div><div class="s-value">${s.v}</div></div>`).join('');
+
+  const irBar=document.getElementById('itinRatingBar');
+  irBar.innerHTML=`<span class="ir-label">${d.emoji} ${d.name} 평점:</span><div class="ir-stars">${[1,2,3,4,5].map(s=>`<span class="ir-star${s<=myR?' filled':''}" data-s="${s}">★</span>`).join('')}</div><span class="ir-avg"><b>${avg?avg.toFixed(1):'-'}</b> (${vt}가족 평가)</span>`;
+  irBar.querySelectorAll('.ir-star').forEach(s=>{
+    s.addEventListener('click',()=>{setRating(curFamily,r.id,parseInt(s.dataset.s));rItin();renderRating();updateDestSelect()});
+  });
+
+  function tlR(time,dot,name,sub,cost,pcls){
+    return `<div class="tl-row"><div class="tl-time">${time}</div><div class="tl-dot ${dot}"></div><div class="tl-body"><div class="tl-name">${name}</div>${sub?`<div class="tl-sub">${sub}</div>`:''}<div class="tl-price ${pcls}">${cost}</div></div></div>`;
+  }
+  const DEST_IMGS={
+    1:['photo-1616798249081-30877e213b16','photo-1674606042265-c9f03a77e286','photo-1680002529474-30703a156474','photo-1680002530174-c44c38fee9e7'],
+    2:['photo-1648799515682-997b312074e0','photo-1597230842173-5588b5da029a','photo-1702039805789-bacef0302dd4','photo-1700277842839-2ef54f815f47'],
+    3:['photo-1583833008338-31a6657917ab','photo-1700580447235-454f48647952','photo-1601721826401-c5e789be0be6','photo-1670735398242-cfb3fdebf7d5'],
+    4:['photo-1626184648764-f13e1ef1c606','photo-1700061291361-b8aa1f40abb8','photo-1633437933765-67f9b9b7d244','photo-1721999596844-1ed1a656fbc4'],
+    5:['photo-1648799515682-997b312074e0','photo-1597230848654-852e31b483e0','photo-1700277843570-fccf126ac6bd','photo-1717178319504-2519647dfc97'],
+    6:['photo-1535189043414-47a3c49a0bed','photo-1630135199928-55a43e87350d','photo-1703825864792-5880081beaaf','photo-1670823927806-5cc785754a4b'],
+    7:['photo-1633437933765-67f9b9b7d244','photo-1721999596844-1ed1a656fbc4','photo-1626184648764-f13e1ef1c606','photo-1700064160470-efe6b77333c8'],
+    8:['photo-1597230842173-5588b5da029a','photo-1700277842839-2ef54f815f47','photo-1717178319504-2519647dfc97','photo-1648799515682-997b312074e0'],
+    9:['photo-1653230674619-2c92936be020','photo-1770236597463-5d2c7081f09b','photo-1630135199928-55a43e87350d','photo-1535189043414-47a3c49a0bed'],
+    10:['photo-1535189043414-47a3c49a0bed','photo-1703825864792-5880081beaaf','photo-1670823927806-5cc785754a4b','photo-1653230674619-2c92936be020'],
+    11:['photo-1635346779624-aba5ccb7ebca','photo-1596713102414-4d0435fc5ba6','photo-1553292770-c3d14b814242','photo-1673330245973-6f267657731f'],
+    12:['photo-1596240748549-6ec0f32d4c95','photo-1547647496-b2d16f4fdb69','photo-1575489129683-4f7d23379975','photo-1580640024867-743586e3578c'],
+    13:['photo-1737513338237-4dccdfb998df','photo-1635379511574-bc167ca085c8','photo-1762674462373-9d60e536f580','photo-1779280415057-439ab146e289'],
+    14:['photo-1563492065599-3520f775eeed','photo-1613672803979-a6edfc5a179b','photo-1562602833-0f4ab2fc46e3','photo-1736128015122-5f4289b27c68'],
+    15:['photo-1700816287279-f4650d7b5c26','photo-1563492065599-3520f775eeed','photo-1555400038-63f5ba517a47','photo-1558005530-a7958896ec60'],
+    16:['photo-1525625293386-3f8f99389edd','photo-1496939376851-89342e90adcd','photo-1628221680019-f28a2716e727','photo-1686455746285-4a921419bc6c'],
+    17:['photo-1511739001486-6bfe10ce785f','photo-1502602898657-3e91760cbb34','photo-1431274172761-fca41d930114','photo-1549144511-f099e773c147'],
+    18:['photo-1698094276348-c542aa9c5609','photo-1675302197721-9f36d27a406a','photo-1636522302567-032111e4aff4','photo-1698094276323-938df565ecf0'],
+    19:['photo-1706241301247-0e90d152dfeb','photo-1685816130730-8bd70c76cd38','photo-1751543593210-0875e6c939b4','photo-1636522302567-032111e4aff4'],
+    20:['photo-1555400038-63f5ba517a47','photo-1558005530-a7958896ec60','photo-1559628233-eb1b1a45564b','photo-1523539693385-e5e891eb4465']
+  };
+  const MEAL_IMGS=['photo-1628532429788-c35922b5e6c1','photo-1549282138-86f0a2e1b8ae','photo-1560724774-ce5f6c5a7978','photo-1628532430664-ef7e7b7b941f'];
+  const STAY_IMGS=['photo-1535189043414-47a3c49a0bed','photo-1630135199928-55a43e87350d'];
+  function uImg(id){return `https://images.unsplash.com/${id}?w=400&h=300&fit=crop&q=80`}
+  function tlP(bg,em,lbl,imgId){
+    if(imgId){return `<div class="tl-photo has-img" style="background-image:url('${uImg(imgId)}');${bg?'':''}"><span class="tl-photo-lbl">${lbl}</span></div>`}
+    return `<div class="tl-photo ${bg}"><span class="tl-photo-em">${em}</span><span class="tl-photo-lbl">${lbl}</span></div>`;
+  }
+
+  const sched=[];
+  if(acts.length<=1){for(let i=0;i<days;i++)sched.push(acts.length?[acts[0]]:[])}
+  else if(acts.length===2){for(let i=0;i<days;i++)sched.push([acts[0],acts[1]])}
+  else{const pairs=[];for(let i=0;i<acts.length;i++)for(let j=i+1;j<acts.length;j++)pairs.push([acts[i],acts[j]]);for(let i=0;i<days;i++)sched.push(pairs[i%pairs.length])}
+
+  let h='';
+  const mc=d.mi*(MA*r.ad+MY*r.yt+MC*r.ch);
+  for(let dy=1;dy<=days;dy++){
+    const da=sched[dy-1];
+    h+=`<div class="tl-day"><div class="tl-day-title">DAY ${dy}</div><div class="tl-wrap"><div class="tl-timeline">`;
+    let ph=[];
+    if(dy===1){
+      if(c.overseas){
+        h+=tlR('09:00','dot-drive',`출발 → 인천공항`,`교통비 ${fK(c.airDist)} \xD7 ${c.nc||1}대`,fmt(c.airCar),'price-blue');
+        h+=tlR('11:00','dot-flight',`인천 → ${d.name}`,`${d.region} · ~${d.flightPP}만원/인`,fmt(c.flight),'price-blue');
+      }else{
+        const car=gCT(r.people),nc=CN(r.people),hr=Math.round(c.dk/80*10)/10,tn=o.toll[r.id]*nc;
+        h+=tlR('09:00','dot-drive',`출발 → ${d.name}`,`교통비 ${fK(c.dk)} \xD7 ${nc}대`,fmt(fc(c.dk,car.fuelEff)*nc+tn),'price-blue');
+      }
+    }
+    if(dy===1){
+      const ln=ml?ml.lunch:'현지 식당';
+      h+=tlR('12:00','dot-meal','점심',ln,fmt(mc),'price-orange');
+      const dImgs=DEST_IMGS[d.id]||[];
+      ph.push(tlP('bg-meal-m',ml?ml.lunch.split(' ')[0]:'🍜',`점심 -${ml?ml.lunch.split(' ').slice(1).join(' '):'현지식당'}`,MEAL_IMGS[0]));
+    }else{
+      h+=tlR('08:00','dot-meal','아침','아침 식사',fmt(mc),'price-orange');
+    }
+    const dImgs=DEST_IMGS[d.id]||[];
+    const aT=dy===1?['13:30','16:00']:['10:00','14:00'];
+    da.forEach((a,i)=>{
+      const ap=a.pa*r.ad+a.py*r.yt+a.pc*r.ch;
+      h+=tlR(aT[i]||'15:00','dot-act',a.name,`${a.desc} · ${a.dur}시간`,ap>0?fmt(ap):'무료',ap>0?'price-blue':'price-free');
+      ph.push(tlP(`bg-act-${i%4}`,a.emoji||'🎯',a.name,dImgs[i%dImgs.length]));
+    });
+    const dn=ml?ml.dinner:'현지 맛집';
+    h+=tlR('18:00','dot-meal','저녁',dn,fmt(mc),'price-orange');
+    ph.push(tlP('bg-meal-e',ml?ml.dinner.split(' ')[0]:'🍜',`저녁- ${ml?ml.dinner.split(' ').slice(1).join(' '):'현지맛집'}`,MEAL_IMGS[(dy-1)%MEAL_IMGS.length+1]||MEAL_IMGS[1]));
+    if(dy<days){
+      const ai=acCost(d,r.people,1);
+      h+=tlR('21:00','dot-stay',accom?accom.name:'숙소',`${accom?accom.type:'숙소'} · 1박`,fmt(ai.cost),'price-green');
+      ph.push(tlP('bg-stay',accom?accom.emoji:'🏨',accom?accom.name:'숙소',STAY_IMGS[dy%STAY_IMGS.length]));
+    }
+    if(dy===days){
+      if(c.overseas){
+        h+=tlR('20:00','dot-flight',`${d.name} → 인천`,`${d.region} 출발 · ${r.people}명`,'항공 포함','price-blue');
+        h+=tlR('23:00','dot-drive',`인천공항 → ${c.on||o.name}`,`${fK(c.airDist)} · 유류+톨비`,fmt(c.airCar),'price-blue');
+      }else{
+        const nc=CN(r.people),tn=o.toll[r.id]*nc,car=gCT(r.people);
+        h+=tlR('20:00','dot-drive',`${d.name} → ${o.name}`,`${fK(c.dk)} · 복귀`,fmt(fc(c.dk,car.fuelEff)*nc+tn),'price-blue');
+      }
+    }
+    h+=`</div><div class="tl-photos">`;ph.forEach(p=>{h+=p});h+=`</div></div></div>`;
+  }
+  document.getElementById('itinBody').innerHTML=h;
+}
+
+// --- Reviews (post-trip, requires visited) ---
+function getReview(family,destId){return(reviews[family]&&reviews[family][destId])||null}
+function setReview(family,destId,rating,text){
+  if(!reviews[family])reviews[family]={};
+  reviews[family][destId]={rating,text,date:new Date().toISOString().slice(0,10)};saveState();
+}
+function getReviewAvg(destId){
+  const vals=families.map(f=>{const rv=getReview(f,destId);return rv?rv.rating:0}).filter(v=>v>0);
+  return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+}
+function getReviewCount(destId){return families.filter(f=>getReview(f,destId)).length}
+
+function renderReview(){
+  renderFamilyBar('reviewFamilyBar',renderReview);
+  const g=document.getElementById('reviewGrid');
+  g.innerHTML=D.dest.map(d=>{
+    const vis=isVisited(curFamily,d.id);
+    const rv=getReview(curFamily,d.id),myR=rv?rv.rating:0,myT=rv?rv.text:'';
+    const ravg=getReviewAvg(d.id),rcnt=getReviewCount(d.id);
+    const allRevs=families.map(f=>{const r=getReview(f,d.id);return r?{family:f,...r}:null}).filter(Boolean);
+
+    let body='';
+    if(!vis){
+      body=`<button class="visited-toggle" data-d="${d.id}">✈️ 다녀왔어요!</button>`;
+    }else{
+      body=`<button class="visited-toggle visited" data-d="${d.id}">✅ 다녀옴</button>`;
+      body+=`<div class="review-stars">${[1,2,3,4,5].map(s=>`<span class="rstar${s<=myR?' filled':''}" data-d="${d.id}" data-s="${s}">★</span>`).join('')}</div>`;
+      body+=`<div class="review-examples" data-d="${d.id}">${REVIEW_EX.map((ex,i)=>{
+        const isSel=myT.includes(ex.text);
+        return `<button class="review-ex${isSel?' selected':''}" data-idx="${i}" data-d="${d.id}">${ex.emoji} ${ex.text}</button>`;
+      }).join('')}<button class="review-ex${myT&&!REVIEW_EX.some(e=>myT.includes(e.text))?' selected':''}" data-idx="custom" data-d="${d.id}">✏️ 기타</button></div>`;
+      body+=`<div class="review-text"><textarea data-d="${d.id}" placeholder="직접 입력하거나 위 예시를 선택하세요...">${myT}</textarea><button class="btn-save" data-d="${d.id}">저장</button></div>`;
+    }
+    return `<div class="review-card">
+      <div class="review-card-header"><span class="rc-emoji">${d.emoji}</span><h3>${d.name}${d.overseas?'<span class="overseas-tag">해외</span>':''}</h3><span class="rc-avg">${ravg?'후기 '+ravg.toFixed(1)+'점 ('+rcnt+'가족)':'후기 없음'}</span></div>
+      ${body}
+      ${allRevs.length?`<div class="review-entries">${allRevs.map(r=>`<div class="review-entry"><div class="re-header"><span class="re-family">${r.family}</span><span class="re-date">${r.date}</span></div><div class="re-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>${r.text?`<div class="re-text">${r.text}</div>`:''}</div>`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+
+  g.querySelectorAll('.visited-toggle').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const did=parseInt(b.dataset.d),cur=isVisited(curFamily,did);
+      if(cur){if(!confirm('다녀옴 표시를 취소하시겠습니까?'))return}
+      markVisited(curFamily,did,!cur);renderReview();
+    });
+  });
+  g.querySelectorAll('.rstar').forEach(s=>{
+    s.addEventListener('click',()=>{
+      const did=parseInt(s.dataset.d),val=parseInt(s.dataset.s);
+      const ta=g.querySelector(`textarea[data-d="${did}"]`);
+      const rv=getReview(curFamily,did);
+      setReview(curFamily,did,val,rv?rv.text:(ta?ta.value:''));renderReview();
+    });
+  });
+  g.querySelectorAll('.review-ex').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const did=parseInt(b.dataset.d),idx=b.dataset.idx;
+      const ta=g.querySelector(`textarea[data-d="${did}"]`);if(!ta)return;
+      if(idx==='custom'){ta.focus();ta.select();return}
+      const exText=REVIEW_EX[parseInt(idx)].text;
+      const cur=ta.value;
+      if(cur.includes(exText)){ta.value=cur.replace(exText,'').replace(/,\s*,/g,',').replace(/^,\s*|,\s*$/g,'').trim()}
+      else{ta.value=cur?(cur+', '+exText):exText}
+      b.classList.toggle('selected');
+    });
+  });
+  g.querySelectorAll('.btn-save').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const did=parseInt(b.dataset.d),ta=g.querySelector(`textarea[data-d="${did}"]`);
+      const rv=getReview(curFamily,did),rat=rv?rv.rating:0;
+      if(!rat){alert('별점을 먼저 선택해주세요!');return}
+      setReview(curFamily,did,rat,ta.value);renderReview();
+    });
+  });
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');const target=tab.dataset.tab;['compare','chart','itinerary','rating','packing','review'].forEach(v=>{document.getElementById(v+'-view').hidden=v!==target});if(target==='compare'||target==='chart')calculate();if(target==='rating')renderRating();if(target==='packing')renderPacking();if(target==='itinerary')rItin();if(target==='review')renderReview()})});
+document.getElementById('itinSelect').addEventListener('change',e=>{selDest=parseInt(e.target.value);rItin()});
+document.getElementById('destSelect').addEventListener('change',e=>{selectedDestId=e.target.value;updateDestRatingBox();calculate()});
+document.querySelectorAll('#adults,#youth,#children').forEach(el=>{el.addEventListener('input',calculate);el.addEventListener('keydown',e=>{if(e.key==='Enter')calculate()})});
+['days','origin','startDate','carMode'].forEach(id=>document.getElementById(id).addEventListener('change',calculate));
+['adults','youth','children'].forEach(id=>document.getElementById(id).addEventListener('change',calculate));
+updateDestSelect();
+calculate();
+</script>
+</body>
+</html>
